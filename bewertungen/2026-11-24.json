@@ -1,0 +1,20 @@
+{
+ "app": "mimir",
+ "exportedAt": "2026-11-24T08:57:09.359Z",
+ "note": "Runde 1 (12 Fakten, nur gut/nö/gemerkt). Rückmeldung von Semih: AI-Fakten zu wenig überraschend, PIN und Börse hatten eine zu schwache Pointe.",
+ "count": 12,
+ "votes": [
+  {"id":"tech-001","topic":"Technik","vote":"like","saved":true,"hook":"Die erste Webcam der Welt hat eine Kaffeekanne beobachtet."},
+  {"id":"tech-002","topic":"Technik","vote":"like","saved":true,"hook":"Bluetooth ist nach einem Wikingerkönig benannt."},
+  {"id":"ai-001","topic":"AI","vote":"nope","saved":false,"hook":"Der erste Chatbot war so überzeugend, dass die Sekretärin seines Erfinders ihn aus dem Raum schickte."},
+  {"id":"ai-002","topic":"AI","vote":"nope","saved":false,"hook":"AlphaGos berühmtester Zug hatte eine Chance von 1 zu 10.000."},
+  {"id":"pol-001","topic":"Politik","vote":"like","saved":true,"hook":"Die Schweiz hat keinen Regierungschef, sondern sieben."},
+  {"id":"hist-001","topic":"Geschichte","vote":"like","saved":true,"hook":"Kleopatra lebte näher an der Mondlandung als am Bau der Cheops-Pyramide."},
+  {"id":"scifi-001","topic":"Sci-Fi","vote":"like","saved":false,"hook":"Das Wort „Roboter“ stammt aus einem Theaterstück von 1920."},
+  {"id":"scifi-002","topic":"Sci-Fi","vote":"nope","saved":false,"hook":"Ein Science-Fiction-Autor beschrieb Kommunikationssatelliten 12 Jahre vor dem ersten Satelliten."},
+  {"id":"bball-001","topic":"Basketball","vote":"like","saved":true,"hook":"Der Erfinder des Basketballs ist der einzige Trainer in Kansas mit negativer Bilanz."},
+  {"id":"geld-001","topic":"Geld","vote":"nope","saved":false,"hook":"Deine PIN hat vier Stellen, weil sich die Frau des Erfinders keine sechs merken konnte."},
+  {"id":"inv-001","topic":"Invest","vote":"like","saved":true,"hook":"Rund 96 % von Warren Buffetts Vermögen entstanden nach seinem 65. Geburtstag."},
+  {"id":"inv-002","topic":"Invest","vote":"nope","saved":false,"hook":"Die New Yorker Börse wurde unter einem Baum gegründet."}
+ ]
+}
