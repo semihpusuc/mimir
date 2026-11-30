@@ -20,6 +20,48 @@ try {
 }
 const { FACTS, TOPICS, ART, ARTT, ICONS, artSvg } = F;
 
+// Kartenformate: duell (Entweder-oder), mythos (Mythos oder Fakt), schaetzen (Schieberegler), zeitstrahl (Was war früher?)
+const K_TYPES = ["duell", "mythos", "schaetzen", "zeitstrahl"];
+const isStr = (s, max) => typeof s === "string" && s.trim().length > 0 && s.length <= max;
+const isNum = (n) => typeof n === "number" && Number.isFinite(n);
+function checkK(id, f) {
+  const k = f.k;
+  if (!k || typeof k !== "object" || Array.isArray(k)) return err(id, "k muss ein Objekt sein");
+  if (!K_TYPES.includes(k.t)) return err(id, `k.t „${k.t}“ unbekannt (erlaubt: ${K_TYPES.join(", ")})`);
+  const allowed = { duell: ["t", "opts", "right"], mythos: ["t", "claim", "truth"],
+    schaetzen: ["t", "val", "min", "max", "step", "curve", "unit"], zeitstrahl: ["t", "items"] }[k.t];
+  for (const key of Object.keys(k)) if (!allowed.includes(key)) err(id, `k (${k.t}): unbekanntes Feld „${key}“`);
+  if (k.t === "duell") {
+    if (!Array.isArray(k.opts) || k.opts.length !== 2 || !k.opts.every((o) => isStr(o, 24))) err(id, "k (duell): opts muss genau 2 Texte mit je max. 24 Zeichen haben");
+    else if (k.opts[0] === k.opts[1]) err(id, "k (duell): die beiden Optionen sind gleich");
+    if (k.right !== 0 && k.right !== 1) err(id, "k (duell): right muss 0 oder 1 sein");
+  } else if (k.t === "mythos") {
+    if (!isStr(k.claim, 120)) err(id, "k (mythos): claim fehlt oder ist länger als 120 Zeichen");
+    if (typeof k.truth !== "boolean") err(id, "k (mythos): truth muss true oder false sein");
+    if (f.q !== k.claim) err(id, "k (mythos): q muss genau gleich claim sein");
+  } else if (k.t === "schaetzen") {
+    for (const key of ["val", "min", "max", "step"]) if (!isNum(k[key])) err(id, `k (schaetzen): ${key} muss eine Zahl sein`);
+    if (k.curve !== 1 && k.curve !== 2) err(id, "k (schaetzen): curve muss 1 oder 2 sein");
+    if (!isStr(k.unit, 12)) err(id, "k (schaetzen): unit fehlt oder ist länger als 12 Zeichen");
+    if ([k.val, k.min, k.max, k.step].every(isNum)) {
+      if (!(k.min < k.max)) err(id, "k (schaetzen): min muss kleiner als max sein");
+      if (k.val < k.min || k.val > k.max) err(id, "k (schaetzen): val muss zwischen min und max liegen");
+      if (!(k.step > 0)) err(id, "k (schaetzen): step muss größer als 0 sein");
+      else {
+        const r = (k.val - k.min) / k.step;
+        if (Math.abs(r - Math.round(r)) > 1e-9) err(id, "k (schaetzen): val ist mit step von min aus nicht erreichbar ((val-min) % step ≠ 0)");
+      }
+    }
+  } else if (k.t === "zeitstrahl") {
+    if (!Array.isArray(k.items) || k.items.length !== 2) return err(id, "k (zeitstrahl): items muss genau 2 Einträge haben");
+    for (const it of k.items) {
+      if (!it || !isStr(it.label, 24)) err(id, "k (zeitstrahl): label fehlt oder ist länger als 24 Zeichen");
+      if (!it || !Number.isInteger(it.y)) err(id, "k (zeitstrahl): y muss ein ganzzahliges Jahr sein (v. Chr. negativ)");
+    }
+    if (k.items[0]?.y === k.items[1]?.y) err(id, "k (zeitstrahl): die beiden Jahre müssen verschieden sein");
+  }
+}
+
 const errors = [];
 const err = (id, msg) => errors.push(`${id}: ${msg}`);
 const ids = new Set();
@@ -45,12 +87,13 @@ for (const f of FACTS) {
 
   if (!Array.isArray(f.src) || f.src.length !== 2 || !/^https:\/\//.test(f.src[1] || "")) err(id, "src muss [\"Titel\", \"https://…\"] sein");
 
-  // Ab Paket 3: Neugierlücke ist Pflicht
-  if ((f.v || 1) >= 3) {
-    if (!f.q || f.q.length > 110) err(id, "q (Neugier-Frage) fehlt oder ist länger als 110 Zeichen");
-    if (!f.a || f.a.length > 140) err(id, "a (Auflösung) fehlt oder ist länger als 140 Zeichen");
-    if (f.q && f.a && norm(f.q).includes(norm(f.a).slice(0, 25))) err(id, "q verrät schon die Auflösung");
-  }
+  // Neugierlücke ist für alle Fakten Pflicht
+  if (!f.q || typeof f.q !== "string" || f.q.length > 110) err(id, "q (Neugier-Frage) fehlt oder ist länger als 110 Zeichen");
+  if (!f.a || typeof f.a !== "string" || f.a.length > 140) err(id, "a (Auflösung) fehlt oder ist länger als 140 Zeichen");
+  if (f.q && f.a && norm(f.q).includes(norm(f.a).slice(0, 25))) err(id, "q verrät schon die Auflösung");
+
+  // Kartenformat k (optional)
+  if (f.k !== undefined) checkK(id, f);
   if (f.hook && f.hook.length > 140) err(id, "hook länger als 140 Zeichen");
   if (f.body && (f.body.length < 120 || f.body.length > 700)) err(id, `body sollte 120–700 Zeichen haben (hat ${f.body.length})`);
 
@@ -71,6 +114,9 @@ const byTopic = {};
 const byPack = {};
 for (const f of FACTS) { byTopic[f.topic] = (byTopic[f.topic] || 0) + 1; byPack[f.v || 1] = (byPack[f.v || 1] || 0) + 1; }
 console.log(`${FACTS.length} Fakten · nach Paket: ${JSON.stringify(byPack)} · nach Thema: ${JSON.stringify(byTopic)}`);
+const byK = { frage: 0 };
+for (const f of FACTS) { const t = f.k?.t || "frage"; byK[t] = (byK[t] || 0) + 1; }
+console.log("Karten je Format: " + Object.entries(byK).map(([t, c]) => `${t} ${c} (${Math.round((c / FACTS.length) * 100)} %)`).join(" · "));
 
 if (errors.length) {
   console.error(`\nROT: ${errors.length} Fehler\n- ` + errors.join("\n- "));

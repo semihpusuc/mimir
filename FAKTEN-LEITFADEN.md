@@ -49,6 +49,7 @@ Neue Fakten kommen in `index.html` in das Array `NEW_FACTS`, direkt **oberhalb**
   "topic": "Natur",
   "q": "Was passiert, wenn man in Australien zu weit nach Süden fährt?",
   "a": "Die Wüste hört einfach auf: 200 km lang bricht sie bis zu 120 m senkrecht ins Meer ab.",
+  "k": {"t":"schaetzen","val":200,"min":0,"max":1000,"step":10,"curve":1,"unit":"km"},
   "hook": "In Australien endet eine flache Wüste 200 km lang an einer senkrechten Steilküste.",
   "body": "Die Bunda Cliffs ... (2–4 Sätze Hintergrund, 120–700 Zeichen)",
   "ice": "Ein Satz, wie man es im Gespräch erzählt.",
@@ -62,8 +63,9 @@ Neue Fakten kommen in `index.html` in das Array `NEW_FACTS`, direkt **oberhalb**
 |---|---|
 | `id` | `<thema>-<nummer>`, eindeutig. Nummern ab 301 für Paket 3, ab 401 für Paket 4 usw. |
 | `topic` | Muss in `TOPICS` stehen |
-| `q` | **Neugier-Frage oder Anreißer.** Verrät die Pointe nicht. Max. 110 Zeichen |
-| `a` | **Auflösung** in einem Satz, die Pointe. Max. 140 Zeichen |
+| `q` | **Neugier-Frage oder Anreißer.** Pflicht für jeden Fakt. Verrät die Pointe nicht. Max. 110 Zeichen |
+| `a` | **Auflösung** in einem Satz, die Pointe. Pflicht. Max. 140 Zeichen. Möglichst mit der knappen Pointe beginnen („Haie. Sie schwimmen …“): Die App hebt alles bis zum ersten Punkt groß hervor |
+| `k` | **Kartenformat**, optional. Siehe unten. Fehlt `k`, ist es eine normale Frage-Karte (Tippen löst auf) |
 | `hook` | Der Fakt als Aussage (für Listen). Max. 140 Zeichen |
 | `body` | Hintergrund, 120–700 Zeichen, mit konkreten Zahlen, Namen, Jahren |
 | `ice` | Wie man es erzählt, ein lockerer Satz |
@@ -80,6 +82,50 @@ Neue Fakten kommen in `index.html` in das Array `NEW_FACTS`, direkt **oberhalb**
 - `duo`: `a: {icon, label}`, `op` (z. B. „→“, „=“, „vs“), `b: {icon, label}`, `cap`.
 Braucht ein Fakt ein neues Icon, darf es in `ICONS` ergänzt werden (einfaches SVG auf 100 × 100, nur Linien).
 
+### Kartenformate (`k`)
+
+Die App zeigt zuerst die Frage `q` und löst erst nach einer Interaktion mit `a` auf. Das Feld `k` legt fest,
+**wie** man interagiert. Ohne `k` ist die Karte eine normale Frage-Karte (Tippen löst auf). Das ist völlig in Ordnung:
+`k` nur setzen, wenn ein Format **wirklich passt**. Für **jeden neuen Fakt** prüft der Nachtlauf, ob eines passt.
+Wenn `k` gesetzt ist, muss `q` zum Format passen; `a` bleibt die Auflösung. Ein Feld `rare` wird nie gesetzt,
+seltene Karten wählt die App selbst.
+
+**Entweder-oder** (`duell`): `q` stellt genau diese Wahl. Genau 2 Optionen, je max. 24 Zeichen, `right` = Index der richtigen.
+Die richtige Option nicht immer an Position 0.
+```json
+"q": "Was gab es auf der Erde zuerst: Haie oder Bäume?",
+"k": {"t":"duell","opts":["Bäume","Haie"],"right":1}
+```
+
+**Mythos oder Fakt** (`mythos`): `claim` ist eine Aussage (max. 120 Zeichen), die man glauben oder bezweifeln kann.
+`q` ist **genau gleich** `claim`. `truth: false` nur, wenn `claim` ein verbreiteter Irrtum ist, den der Fakt widerlegt.
+Etwa ein Drittel bis die Hälfte der Mythos-Karten mit `truth: false`. `a` beginnt dann am besten mit „Mythos.“ bzw. „Fakt.“.
+```json
+"q": "Bern ist die offizielle Hauptstadt der Schweiz.",
+"a": "Mythos. Bern heißt offiziell nur „Bundesstadt“, die Verfassung von 1999 erwähnt die Stadt gar nicht mehr.",
+"k": {"t":"mythos","claim":"Bern ist die offizielle Hauptstadt der Schweiz.","truth":false}
+```
+
+**Schätzen** (`schaetzen`, Schieberegler): `val` ist die **exakte Zahl aus `body`** (keine gerundeten Werte erfinden;
+steht dort „rund 3.800“, ist `val` 3800). `min < val < max` oder `val = min`. Den Bereich so wählen, dass falsche Intuitionen
+Platz haben (was Leute spontan schätzen würden, liegt gut im Bereich) und `val` nicht verräterisch in der Mitte oder am Rand liegt.
+`step` so, dass `val` erreichbar ist (`(val - min)` durch `step` teilbar). `curve: 2`, wenn `val` im unteren Zehntel des Bereichs liegt,
+sonst `1`. `unit` kurz (max. 12 Zeichen). Nur echte, schätzbare Zahlen, keine Jahreszahlen (dafür Zeitstrahl).
+```json
+"q": "Wie viele Dreier traf Shaquille O’Neal in 19 NBA-Saisons?",
+"k": {"t":"schaetzen","val":1,"min":0,"max":300,"step":1,"curve":2,"unit":"Dreier"}
+```
+
+**Zeitstrahl** (`zeitstrahl`, „Was war früher?“): genau 2 Einträge mit verschiedenen, ganzzahligen Jahren, `label` max. 24 Zeichen.
+Die überraschend frühere Sache nicht immer zuerst. Jahre exakt aus `body`/Quelle, v. Chr. als negative Zahl. `q` fragt „Was war früher …?“ o. Ä.
+```json
+"q": "Was wurde zuerst erfunden: das Faxgerät oder das Telefon?",
+"k": {"t":"zeitstrahl","items":[{"label":"Telefon","y":1876},{"label":"Faxgerät","y":1843}]}
+```
+
+**Zielverteilung** über alle Fakten: grob 35–50 % ohne `k`, der Rest verteilt auf die vier Formate, keines über 25 %.
+`node tools/check-facts.mjs` zeigt am Ende die aktuelle Verteilung. Im Zweifel kein `k` setzen: Qualität vor Vollständigkeit.
+
 ## 3. Ablauf eines Nachtlaufs
 
 1. **Branch wählen.** `git fetch origin`. Gibt es einen Branch `claude/fakten-*` mit Commits, die noch
@@ -95,11 +141,13 @@ Braucht ein Fakt ein neues Icon, darf es in `ICONS` ergänzt werden (einfaches S
 5. **Prüfen:** Jeden Fakt mit mindestens einer seriösen Quelle belegen (Fachmedien, Museen, Behörden,
    Wikipedia mit Einzelnachweis, Fachartikel). Zahlen, Jahre und Namen exakt übernehmen.
    Ist ein Fakt umstritten oder nur als Anekdote belegt: weglassen oder im `body` klar als Überlieferung kennzeichnen.
-6. **Eintragen** wie in Abschnitt 2, Sprache Deutsch.
+6. **Eintragen** wie in Abschnitt 2, Sprache Deutsch. Für jeden Fakt prüfen, ob ein Kartenformat `k` passt
+   (Entweder-oder, Mythos oder Fakt, Schätzen, Zeitstrahl); wenn ja, `k` setzen und `q` passend formulieren.
+   Zahlen und Jahre in `k` gegen `body` und Quelle prüfen.
 7. **Testen:** `node tools/check-facts.mjs` muss **GRÜN** melden. Bei ROT korrigieren und erneut prüfen.
 8. **Commit und Push:** Commit `fakten: +<Anzahl> (Paket <v>, <Datum>)`, Branch pushen.
 9. **Pull Request** gegen `main` öffnen bzw. die Beschreibung ergänzen:
-   Tabelle mit Thema, Frage `q`, Auflösung `a`, Quelle; dazu „Unsicherheiten“ (Fakten mit schwächerer Quellenlage)
+   Tabelle mit Thema, Frage `q`, Auflösung `a`, Format `k` (Kern, z. B. „val 1, Bereich 0–300 Dreier“ oder „—“), Quelle; dazu „Unsicherheiten“ (Fakten mit schwächerer Quellenlage)
    und „Was ich aus den Bewertungen abgeleitet habe“.
    PR öffnen über die REST-API: `gh api repos/semihpusuc/mimir/pulls -f title=… -f head=<branch> -f base=main -F body=@datei`.
 
