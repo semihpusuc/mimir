@@ -1,8 +1,14 @@
 # Mimir
 
 Überraschende Fakten statt Doomscrolling. Mimir funktioniert wie Reels, nur mit Fakten:
-nach oben wischen = nächster Fakt, rechts = gefällt, links = gefällt nicht,
-Stern = als Icebreaker merken, auf die Karte tippen = ganzen Text lesen.
+Jede Karte beginnt mit einer Frage. Je nach Kartenformat (Feld `k` im Fakt) tippst du sie an,
+wählst eine Antwort (Entweder-oder, Mythos oder Fakt, Zeitstrahl) oder schätzt mit dem Schieberegler.
+Danach kommt die Auflösung mit Animation. Nach der Auflösung: rechts wischen = gefällt,
+links = gefällt nicht. Nach oben wischen = nächster Fakt, Stern = als Icebreaker merken,
+auf die Auflösung tippen = ganzen Text lesen. Etwa jede 15. Karte ist eine seltene Karte mit Goldrahmen.
+
+Reihenfolge (ab v4): Ungesehenes zuerst, neueste Pakete zuerst. Davon wählt Mimir ca. 70 % nach
+deinem Geschmack pro Thema (gut, gemerkt und „mehr“ zählen dafür, nö dagegen) und 30 % rein zufällig.
 
 **App öffnen:** https://semihpusuc.github.io/mimir/
 

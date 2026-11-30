@@ -156,6 +156,75 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px;b
 .orbit{transform-origin:180px 110px;animation:spin 40s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+/* ---------- v4: Neugierlücke – erst die Frage, dann die Auflösung ---------- */
+.qmark{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:min(30vh,180px);line-height:1;color:var(--c);
+  text-shadow:0 0 40px color-mix(in oklab,var(--c) 70%,transparent);animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.06);opacity:.8}}
+.slide.done .qmark{display:none}
+.slide:not(.done) .visual{flex-basis:30%}
+.art-in svg>*{animation:popin .55s cubic-bezier(.2,.9,.3,1.3) both}
+.art-in svg>*:nth-child(2){animation-delay:.08s}.art-in svg>*:nth-child(3){animation-delay:.16s}.art-in svg>*:nth-child(4){animation-delay:.24s}
+.art-in svg>*:nth-child(5){animation-delay:.32s}.art-in svg>*:nth-child(n+6){animation-delay:.4s}
+.art-in svg rect{transform-box:fill-box;transform-origin:left center}
+@keyframes popin{from{opacity:0;transform:translateY(10px) scale(.9)}}
+.slide.done .glow{animation:flare 1s ease-out}
+@keyframes flare{30%{filter:brightness(1.8)}}
+.chip em{font-style:normal;opacity:.7}
+.q{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(20px,min(6.4vw,4.3vh),29px);line-height:1.12;letter-spacing:-.015em;text-wrap:balance;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.slide.done .q{font-size:15px;font-weight:600;font-family:var(--body);color:var(--muted);letter-spacing:0;line-height:1.35}
+.tap{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{opacity:.4}}
+.slide.done .tap,.slide.done .guess{display:none}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{min-height:56px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.14);font-weight:600;font-size:15.5px;line-height:1.2;
+  backdrop-filter:blur(8px);transition:transform .15s,background .25s,border-color .25s}
+.choice:active{transform:scale(.96)}
+.choice.right{background:color-mix(in oklab,var(--like) 22%,transparent);border-color:var(--like)}
+.choice.wrong{background:color-mix(in oklab,var(--nope) 22%,transparent);border-color:var(--nope);animation:shake .4s}
+.choice.dim{opacity:.4}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.choices[aria-disabled="true"] .choice{pointer-events:none}
+.slide.done .choices{display:none}
+.guess{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px}
+.guess input[type=range]{grid-column:1/-1}
+.guess output{font-family:var(--display);font-weight:800;font-size:32px;line-height:1;color:var(--c)}
+.guess output small{font-family:var(--body);font-weight:500;font-size:14px;color:var(--muted);margin-left:6px}
+.guess input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;touch-action:none}
+.guess input::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--c) var(--p,50%),rgba(255,255,255,.12) var(--p,50%))}
+.guess input::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--c) var(--p,50%),rgba(255,255,255,.12) var(--p,50%))}
+.guess input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px color-mix(in oklab,var(--c) 35%,transparent)}
+.guess input::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 6px color-mix(in oklab,var(--c) 35%,transparent)}
+.go{align-self:flex-start;padding:13px 22px;border-radius:999px;background:var(--text);color:var(--bg);font-weight:600}
+.answer{display:none;flex-direction:column;gap:6px}
+.slide.done .answer{display:flex}
+.verdict{align-self:flex-start;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:8px}
+.verdict.ok{background:color-mix(in oklab,var(--like) 22%,transparent);color:var(--like)}
+.verdict.no{background:color-mix(in oklab,var(--nope) 22%,transparent);color:var(--nope)}
+.verdict.mid{background:color-mix(in oklab,var(--star) 22%,transparent);color:var(--star)}
+.punch{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(28px,8.6vw,40px);line-height:1.04;letter-spacing:-.02em;color:var(--c);text-wrap:balance;
+  text-shadow:0 0 30px color-mix(in oklab,var(--c) 50%,transparent);animation:slam .5s cubic-bezier(.2,.9,.3,1.4) both}
+@keyframes slam{from{transform:scale(1.4);opacity:0}}
+.rest{margin:0;font-size:15.5px;line-height:1.45;color:#d3d7e4;animation:popin .5s .25s both}
+.answer .more{animation:popin .5s .5s both}
+.years{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.gscale{position:relative;height:58px;margin-top:2px}
+.gscale::before{content:"";position:absolute;left:0;right:0;top:24px;height:3px;border-radius:3px;background:rgba(255,255,255,.15)}
+.mk{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;font-family:var(--mono);font-size:10.5px;white-space:nowrap;transition:left 1s cubic-bezier(.2,.9,.3,1)}
+.mk i{width:14px;height:14px;border-radius:50%}
+.mk.real{top:17px;color:var(--text);font-weight:700}.mk.real i{order:-1;background:var(--c);box-shadow:0 0 12px var(--c)}
+.mk.you{top:0;color:var(--muted)}.mk.you i{order:2;background:#fff}
+.slide:not(.done) .act.moreb{visibility:hidden}
+/* Seltene Karte: goldener, schimmernder Rahmen und Funken bei der Auflösung */
+.rare .inner::after{content:"";position:absolute;inset:6px;border-radius:26px;padding:2px;pointer-events:none;
+  background:conic-gradient(from var(--a,0deg),#ffcf5a,#fff3c4,#f472d0,#a78bfa,#ffcf5a);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rot 4s linear infinite}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes rot{to{--a:360deg}}
+.rare .chip{color:#1a1405;background:linear-gradient(90deg,#ffcf5a,#fff3c4,#ffcf5a);background-size:200%;border-color:transparent;animation:sheen 2.5s linear infinite}
+@keyframes sheen{to{background-position:-200% 0}}
+.spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffcf5a;pointer-events:none;z-index:5;animation:fly 1.1s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.qmark,.art-in svg>*,.punch,.rest,.answer .more,.tap,.rare .inner::after,.rare .chip,.spark,.choice.wrong{animation:none}.mk{transition:none}}
 @media (prefers-reduced-motion:reduce){
   .inner,.sheet{transition:none}.ico svg,.inner.peek,.inner.peek .stamp,.act.star.pulse-star i,.blink,.pulse,.seat,.orbit{animation:none}
 }
@@ -177,12 +246,14 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px;b
     <ul>
       <li><span class="ico up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
         <div><b>Nach oben wischen</b><span>Nächster Fakt, so lange du willst.</span></div></li>
+      <li><span class="ico"><b style="font-family:var(--display);font-size:24px;margin:0;color:#a78bfa">?</b></span>
+        <div><b>Erst raten, dann staunen</b><span>Jede Karte beginnt mit einer Frage. Tippe sie an, wähle eine Antwort oder schätze, dann kommt die Auflösung.</span></div></li>
       <li><span class="ico lr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M4 12h6" stroke="#ff5c6c"/><path d="M15 7l5 5-5 5M20 12h-6" stroke="#4ade80"/></svg></span>
-        <div><b>Seitwärts wischen</b><span>Rechts = gefällt, links = eher nicht. So lernt Mimir, was dich interessiert.</span></div></li>
+        <div><b>Seitwärts wischen</b><span>Nach der Auflösung: rechts = gefällt, links = eher nicht. Mimir zeigt dir dann mehr von dem, was dich interessiert.</span></div></li>
       <li><span class="ico"><svg viewBox="0 0 24 24" fill="#ffd166"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z"/></svg></span>
         <div><b>Stern rechts unten</b><span>Merkt einen Fakt als Icebreaker. Alle findest du oben unter „Gemerkt“.</span></div></li>
       <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.5" fill="currentColor"/><circle cx="12" cy="12" r="8" opacity=".45"/></svg></span>
-        <div><b>Auf die Karte tippen</b><span>Zeigt den ganzen Text und den Satz zum Erzählen.</span></div></li>
+        <div><b>Auf die Auflösung tippen</b><span>Zeigt den ganzen Text, die Quelle und den Satz zum Erzählen.</span></div></li>
     </ul>
     <button class="pill-btn" id="introGo">Los geht’s</button>
   </div>
@@ -548,7 +619,7 @@ const FACTS = [
   src:["Wikipedia: Buttonwood Agreement","https://en.wikipedia.org/wiki/Buttonwood_Agreement"]}
 ];
 /* ---------- Faktenpaket v2: neue Fakten, Grafiken per Vorlage ---------- */
-const APP_VERSION = "v3.2";
+const APP_VERSION = "v4.0";
 const NEW_FACTS = [
  {
   "id": "tech-101",
@@ -3634,7 +3705,8 @@ let persistent=false;
 function exportText(){
   const rows=FACTS.filter(f=>votes[f.id]).map(f=>{ const v=votes[f.id]; return {
     id:f.id, topic:f.topic, vote:v.vote||null, saved:!!v.saved,
-    seconds:Math.round((v.ms||0)/100)/10, views:v.views||0, more:!!v.more, hook:f.hook }; });
+    seconds:Math.round((v.ms||0)/100)/10, views:v.views||0, more:!!v.more,
+    fmt:fmtOf(f), res:v.res||null, answerSec:v.rt??null, guess:v.guess??null, rare:!!v.rare, hook:f.hook }; });
   return JSON.stringify({app:"mimir",version:APP_VERSION,exportedAt:new Date().toISOString(),count:rows.length,votes:rows},null,1);
 }
 async function copyExport(){
@@ -3643,13 +3715,37 @@ async function copyExport(){
   catch(e){ const ta=document.getElementById('exportBox'); ta.hidden=false; ta.value=txt; ta.focus(); ta.select(); toast('Text markiert. Bitte manuell kopieren'); }
 }
 
-/* ---------- Reihenfolge: Ungesehenes zuerst, dann Gesehenes ohne Wertung, dann der Rest ---------- */
+/* ---------- Reihenfolge v4: Ungesehenes zuerst, darin ca. 70 % nach deinem Geschmack, 30 % Überraschung ---------- */
 function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
-function firstRound(){
-  const unseen=[],skipped=[],rated=[];
-  FACTS.forEach(f=>{ const v=votes[f.id]; if(!v||(!v.vote&&!v.views)) unseen.push(f); else if(!v.vote) skipped.push(f); else rated.push(f); });
-  const newFirst=a=>shuffle(a.filter(f=>(f.v||1)>=2)).concat(shuffle(a.filter(f=>(f.v||1)<2)));
-  return newFirst(unseen).concat(shuffle(skipped)).concat(shuffle(rated));
+const TASTE=0.7;        /* Anteil, der nach Themen-Geschmack gewählt wird; der Rest ist reiner Zufall */
+const RARE=1/15;        /* Wahrscheinlichkeit für eine seltene Karte */
+/* Geschmack pro Thema aus deinen Bewertungen: gut, gemerkt und "mehr" zählen dafür, nö dagegen */
+function topicWeights(){
+  const pos={},neg={};
+  FACTS.forEach(f=>{ const v=votes[f.id]; if(!v) return; const t=f.topic;
+    pos[t]=(pos[t]||0)+(v.vote==='like'?1:0)+(v.saved?1:0)+(v.more?.5:0);
+    neg[t]=(neg[t]||0)+(v.vote==='nope'?1:0); });
+  const w={}; Object.keys(TOPICS).forEach(t=>{ const s=((pos[t]||0)+1)/((pos[t]||0)+(neg[t]||0)+2); w[t]=s*s; });
+  return w;
+}
+/* 0 = noch nie gesehen, 1 = gesehen ohne Wertung, 2 = bewertet */
+const tier=f=>{ const v=votes[f.id]; return !v||(!v.vote&&!v.views)?0:!v.vote?1:2; };
+let round=0, queue=[];
+function pickNext(){
+  if(!queue.length){ round++; queue=FACTS.slice(); }
+  let pool=queue;
+  if(round===1){
+    const tmin=Math.min(...queue.map(tier)); pool=queue.filter(f=>tier(f)===tmin);
+    if(tmin===0){ const vmax=Math.max(...pool.map(f=>f.v||1)); pool=pool.filter(f=>(f.v||1)===vmax); }   /* neueste Pakete zuerst */
+  }
+  let f;
+  if(Math.random()<TASTE){
+    const W=topicWeights(), ws=pool.map(x=>(W[x.topic]||.25)*(votes[x.id]&&votes[x.id].vote==='nope'?.3:1));
+    let r=Math.random()*ws.reduce((a,b)=>a+b,0); f=pool[pool.length-1];
+    for(let i=0;i<pool.length;i++){ r-=ws[i]; if(r<=0){ f=pool[i]; break; } }
+  } else f=pool[Math.floor(Math.random()*pool.length)];
+  queue.splice(queue.indexOf(f),1);
+  return f;
 }
 
 const ICON={
@@ -3657,24 +3753,42 @@ const ICON={
   more:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>'
 };
 
+/* ---------- Kartenformate (Feld k im Fakt, ohne k = Fragekarte) ---------- */
+const FMT_CHIP={frage:'Rate mal',duell:'Entweder-oder',mythos:'Mythos oder Fakt?',schaetzen:'Schätz mal',zeitstrahl:'Was war früher?'};
+const fmtOf=f=>f.k?f.k.t:'frage';
+const fmtNum=n=>Number(n).toLocaleString('de-DE');
+/* Schieberegler: Position 0..1000 → Wert; curve 2 macht kleine Zahlen fein einstellbar */
+const toVal=(k,p)=>{ const t=(p/1000)**(k.curve||1), v=k.min+(k.max-k.min)*t, st=k.step||1; return Math.min(k.max,k.min+Math.round((v-k.min)/st)*st); };
+const toPos=(k,v)=>Math.max(4,Math.min(96,((v-k.min)/(k.max-k.min))**(1/(k.curve||1))*100));
+/* Auflösung aufteilen: alles bis zum ersten Punkt wird groß gezeigt */
+function splitA(a){ const m=String(a).match(/^(.{2,60}?[.:!?])\s+(.*)$/s); return m?[m[1],m[2]]:[a,'']; }
+function askHtml(f){
+  const k=f.k, t=fmtOf(f);
+  if(t==='duell') return `<div class="choices">${k.opts.map((o,i)=>`<button class="choice" data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
+  if(t==='mythos') return `<div class="choices"><button class="choice" data-i="0">Mythos</button><button class="choice" data-i="1">Fakt</button></div>`;
+  if(t==='zeitstrahl') return `<div class="choices">${k.items.map((o,i)=>`<button class="choice" data-i="${i}">${esc(o.label)}</button>`).join('')}</div>`;
+  if(t==='schaetzen') return `<div class="guess"><output>–<small>${esc(k.unit)}</small></output>
+    <button class="go">Auflösen</button><input type="range" min="0" max="1000" value="500" aria-label="Deine Schätzung"></div>`;
+  return `<span class="tap">Tippen zum Auflösen</span>`;
+}
+
 /* ---------- Feed ---------- */
 const feed=document.getElementById('feed');
-let round=0;
 function slideEl(f){
-  const s=document.createElement('section');
-  s.className='slide'; s.dataset.id=f.id;
+  const s=document.createElement('section'), rare=Math.random()<RARE;
+  s.className='slide'+(rare?' rare':''); s.dataset.id=f.id;
   s.style.setProperty('--c',TOPICS[f.topic]);
-  const v=votes[f.id]||{};
+  const v=votes[f.id]||{}, t=fmtOf(f);
   s.innerHTML=`
    <div class="inner">
     <div class="glow"></div>
     <div class="stamp like">GUT</div><div class="stamp nope">NÖ</div>
-    <div class="visual">${artSvg(f)}</div>
+    <div class="visual"><div class="qmark" aria-hidden="true">?</div></div>
     <div class="info">
-      <span class="chip">${esc(f.topic)}${round>1?' · nochmal':''}</span>
-      <h2 class="hook">${esc(f.hook)}</h2>
-      <p class="teaser">${esc(f.body)}</p>
-      <span class="more">Tippen für mehr</span>
+      <span class="chip">${rare?'Seltener Fund · ':''}${esc(f.topic)}${round>1?' · nochmal':''} <em>· ${FMT_CHIP[t]}</em></span>
+      <h2 class="q">${esc(f.q||f.hook)}</h2>
+      ${askHtml(f)}
+      <div class="answer" aria-live="polite"></div>
     </div>
     <div class="rail">
       <button class="act star" aria-pressed="${!!v.saved}" aria-label="Als Icebreaker merken"><i>${ICON.star}</i>Merken</button>
@@ -3691,14 +3805,10 @@ function slideEl(f){
        <button class="close">Schließen</button>
      </div>
    </div>`;
-  wire(s,f);
+  wire(s,f,rare);
   return s;
 }
-function appendRound(){
-  round++;
-  const list = round===1 ? firstRound() : shuffle(FACTS.slice());
-  list.forEach(f=>{ const el=slideEl(f); feed.appendChild(el); io.observe(el); });
-}
+function appendChunk(n=8){ for(let i=0;i<n;i++){ const el=slideEl(pickNext()); feed.appendChild(el); io.observe(el); } }
 
 /* ---------- Verweildauer: wie lange ein Fakt auf dem Bildschirm war ---------- */
 let current=null, since=0;
@@ -3709,8 +3819,7 @@ const io=new IntersectionObserver(entries=>{
     if(e.isIntersecting && e.intersectionRatio>=.6 && current!==e.target && !panelOpen && !introOpen){
       enter(e.target);
       const slides=feed.children, i=Array.prototype.indexOf.call(slides,current);
-      if(i>slides.length-4) appendRound();
-      if(i>0) hideHint();
+      if(i>slides.length-4) appendChunk();
     }
   });
 },{root:feed,threshold:[.6]});
@@ -3720,10 +3829,39 @@ document.addEventListener('visibilitychange',()=>{ if(document.hidden) leave(); 
 /* ---------- Aktionen ---------- */
 function next(s){ const n=s.nextElementSibling; if(n) feed.scrollTo({top:n.offsetTop,behavior:'smooth'}); }
 function buzz(p){ try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
+function sparks(s){
+  for(let i=0;i<26;i++){ const p=document.createElement('span'); p.className='spark';
+    p.style.left='50%'; p.style.top='26%'; const a=Math.random()*Math.PI*2, r=80+Math.random()*140;
+    p.style.setProperty('--dx',Math.cos(a)*r+'px'); p.style.setProperty('--dy',Math.sin(a)*r+'px');
+    p.style.animationDelay=Math.random()*.2+'s'; s.appendChild(p); setTimeout(()=>p.remove(),1500); }
+}
+function countUp(el,to,ms){
+  const t0=performance.now();
+  const step=t=>{ const k=Math.min(1,(t-t0)/ms), e=1-(1-k)**3; el.textContent=fmtNum(Math.round(to*e)); if(k<1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+/* Auflösung zeigen. res.tag: richtig | nah | falsch | frage */
+function reveal(s,f,rare,res){
+  if(s.classList.contains('done')) return;
+  const r=rec(f.id);
+  if(!r.res){ r.res=res.tag; r.fmt=fmtOf(f); if(current===s) r.rt=Math.round((performance.now()-since)/100)/10; if(res.guess!=null) r.guess=res.guess; }
+  if(rare) r.rare=true;
+  persist();
+  const [punch,rest]=splitA(f.a||f.hook);
+  s.querySelector('.answer').innerHTML=`${res.label?`<span class="verdict ${res.cls}">${res.label}</span>`:''}${res.extra||''}
+    <p class="punch">${esc(punch)}</p>${rest?`<p class="rest">${esc(rest)}</p>`:''}<span class="more">Tippen für mehr · seitwärts wischen zum Bewerten</span>`;
+  const vis=s.querySelector('.visual');
+  setTimeout(()=>{ vis.innerHTML=artSvg(f); vis.classList.add('art-in'); },250);
+  s.classList.add('done');
+  if(res.after) requestAnimationFrame(()=>requestAnimationFrame(res.after));
+  if(rare){ buzz([30,60,30,60,80]); sparks(s); } else buzz(res.tag==='falsch'?[15,50,15]:35);
+}
+let swipeHintShown=false;
 
-function wire(s,f){
-  const id=f.id, inner=s.querySelector('.inner');
+function wire(s,f,rare){
+  const id=f.id, inner=s.querySelector('.inner'), k=f.k, t=fmtOf(f);
   const openSheet=()=>{ s.classList.add('open'); rec(id).more=true; persist(); };
+  s._reveal=()=>{ if(t==='frage') reveal(s,f,rare,{tag:'frage'}); };
   s.querySelector('.act.star').onclick=e=>{
     e.stopPropagation(); const r=rec(id); r.saved=!r.saved; persist();
     e.currentTarget.setAttribute('aria-pressed',r.saved); renderSavedCount(); buzz(r.saved?[10,40,10]:8);
@@ -3732,18 +3870,51 @@ function wire(s,f){
   s.querySelector('.act.moreb').onclick=e=>{ e.stopPropagation(); openSheet(); };
   s.querySelector('.close').onclick=e=>{ e.stopPropagation(); s.classList.remove('open'); };
 
-  /* Tippen = Details, seitwärts ziehen = bewerten */
+  /* Antwort-Knöpfe: Entweder-oder, Mythos oder Fakt, Zeitstrahl */
+  s.querySelectorAll('.choice').forEach(b=>b.onclick=e=>{
+    e.stopPropagation();
+    const i=+b.dataset.i, box=b.parentElement;
+    const correct = t==='duell'?k.right : t==='mythos'?(k.truth?1:0) : k.items.map(x=>x.y).indexOf(Math.min(...k.items.map(x=>x.y)));
+    const ok=i===correct;
+    box.setAttribute('aria-disabled','true');
+    box.querySelectorAll('.choice').forEach((c,n)=>c.classList.add(n===correct?'right':n===i?'wrong':'dim'));
+    const yr=y=>y<0?`${-y} v. Chr.`:y;
+    const extra=t==='zeitstrahl'?`<span class="years">${k.items.map(x=>`${esc(x.label)} ${yr(x.y)}`).join(' · ')}</span>`:'';
+    setTimeout(()=>reveal(s,f,rare,{tag:ok?'richtig':'falsch',cls:ok?'ok':'no',label:ok?'Richtig!':'Daneben',extra}),ok?350:750);
+  });
+  /* Schätzen mit Schieberegler */
+  if(t==='schaetzen'){
+    const rg=s.querySelector('input'), out=s.querySelector('output');
+    rg.style.setProperty('--p','50%');
+    rg.addEventListener('input',()=>{ rg.style.setProperty('--p',rg.value/10+'%'); out.innerHTML=`${fmtNum(toVal(k,+rg.value))}<small>${esc(k.unit)}</small>`; s.dataset.touched='1'; });
+    s.querySelector('.go').onclick=e=>{
+      e.stopPropagation();
+      if(!s.dataset.touched){ toast('Erst schätzen, dann auflösen'); return; }
+      const g=toVal(k,+rg.value), err=Math.abs(toPos(k,g)-toPos(k,k.val));
+      const tag=(g===k.val||err<=6)?'richtig':err<=18?'nah':'falsch';
+      const [label,cls]={richtig:['Volltreffer!','ok'],nah:['Nah dran','mid'],falsch:['Weit daneben','no']}[tag];
+      const extra=`<div class="gscale"><div class="mk you" style="left:${toPos(k,g)}%"><i></i><span>du: ${fmtNum(g)}</span></div><div class="mk real" style="left:4%"><i></i><span>echt: <span class="cu">0</span></span></div></div>`;
+      reveal(s,f,rare,{tag,cls,label,extra,guess:g,after:()=>{ const mk=s.querySelector('.mk.real'); mk.style.left=toPos(k,k.val)+'%'; countUp(mk.querySelector('.cu'),k.val,1000); }});
+    };
+  }
+
+  /* Tippen: Fragekarte auflösen, danach Details öffnen. Seitwärts ziehen = bewerten (erst nach der Auflösung) */
   let sx=0,sy=0,dx=0,dy=0,pid=null,drag=false,t0=0;
   const like=s.querySelector('.stamp.like'), nope=s.querySelector('.stamp.nope');
   inner.addEventListener('pointerdown',e=>{
-    if(e.target.closest('button,a')) return;
+    if(e.target.closest('button,a,input')) return;
     if(s.classList.contains('open')){ s.classList.remove('open'); return; }
     pid=e.pointerId; sx=e.clientX; sy=e.clientY; dx=dy=0; drag=false; t0=performance.now();
   });
   inner.addEventListener('pointermove',e=>{
     if(pid!==e.pointerId) return;
     dx=e.clientX-sx; dy=e.clientY-sy;
-    if(!drag){ if(Math.abs(dx)>10 && Math.abs(dx)>Math.abs(dy)*1.2){ drag=true; inner.classList.add('dragging'); try{inner.setPointerCapture(pid);}catch(_){} } else return; }
+    if(!drag){
+      if(Math.abs(dx)>10 && Math.abs(dx)>Math.abs(dy)*1.2){
+        if(!s.classList.contains('done')){ pid=null; if(!swipeHintShown){ swipeHintShown=true; toast('Erst auflösen, dann bewerten'); } return; }
+        drag=true; inner.classList.add('dragging'); try{inner.setPointerCapture(pid);}catch(_){}
+      } else return;
+    }
     inner.style.transform=`translate(${dx}px,0) rotate(${dx*.04}deg)`;
     const p=Math.min(Math.abs(dx)/110,1); like.style.opacity=dx>0?p:0; nope.style.opacity=dx<0?p:0;
   });
@@ -3759,10 +3930,11 @@ function wire(s,f){
       } else { inner.style.transform=''; like.style.opacity=nope.style.opacity=0; }
       return;
     }
-    if(e.type==='pointerup' && Math.hypot(e.clientX-sx,e.clientY-sy)<12 && performance.now()-t0<500) openSheet();
+    if(e.type==='pointerup' && Math.hypot(e.clientX-sx,e.clientY-sy)<12 && performance.now()-t0<500){
+      if(s.classList.contains('done')) openSheet(); else s._reveal();
+    }
   };
   inner.addEventListener('pointerup',end); inner.addEventListener('pointercancel',end);
-
   /* Details-Blatt nach unten wegwischen: am Griff immer, im Text nur ganz oben */
   const sheet=s.querySelector('.sheet'), sc=sheet.querySelector('.scroll');
   let y0=0,ys=0,t1=0,pull=false,startTop=0;
@@ -3788,17 +3960,15 @@ let introOpen=false;
 function showIntro(){ leave(); introOpen=true; intro.hidden=false; document.getElementById('introGo').focus(); }
 function closeIntro(){
   intro.hidden=true; introOpen=false;
-  try{ localStorage.setItem('mimir.intro.v1','1'); }catch(e){}
+  try{ localStorage.setItem('mimir.intro.v2','1'); }catch(e){}
   const s=visibleSlide(); if(!s) return;
   enter(s);
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const inner=s.querySelector('.inner'), star=s.querySelector('.act.star');
-  setTimeout(()=>inner.classList.add('peek'),350);
-  setTimeout(()=>{ inner.classList.remove('peek'); star.classList.add('pulse-star'); },2650);
-  setTimeout(()=>star.classList.remove('pulse-star'),5800);
+  const star=s.querySelector('.act.star');
+  setTimeout(()=>star.classList.add('pulse-star'),400);
+  setTimeout(()=>star.classList.remove('pulse-star'),3600);
 }
 document.getElementById('introGo').onclick=closeIntro;
-function hideHint(){}
 
 /* ---------- Gemerkt ---------- */
 const panel=document.getElementById('panel');
@@ -3851,14 +4021,15 @@ let toastT; function toast(msg){ const t=document.getElementById('toast'); t.tex
 document.addEventListener('keydown',e=>{
   if(panelOpen||introOpen||!current) return;
   const f=byId[current.dataset.id];
+  if(!current.classList.contains('done')){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); current._reveal(); } return; }
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ rec(f.id).vote=e.key==='ArrowRight'?'like':'nope'; persist(); next(current); }
   else if(e.key==='s') current.querySelector('.act.star').click();
 });
 
 /* ---------- Start ---------- */
 renderSavedCount();
-appendRound();
-try{ if(!localStorage.getItem('mimir.intro.v1')) setTimeout(showIntro,600); }catch(e){}
+appendChunk();
+try{ if(!localStorage.getItem('mimir.intro.v2')) setTimeout(showIntro,600); }catch(e){}
 window.addEventListener('pagehide',()=>{ leave(); try{ localStorage.setItem(LKEY,JSON.stringify(votes)); }catch(e){} });
 if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }
 </script>
