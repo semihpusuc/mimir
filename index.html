@@ -200,7 +200,10 @@ const TOPICS = {
   "Sci-Fi":    "#f472d0",
   "Basketball":"#ff8a3d",
   "Geld":      "#7ee081",
-  "Invest":    "#2dd4bf"
+  "Invest":    "#2dd4bf",
+  "Natur":     "#a3e635",
+  "Weltraum":  "#cbd5e1",
+  "Orte":      "#d4a373"
 };
 
 /* ---------- Illustrations (360 × 220, drawn in the card's topic colour) ---------- */
@@ -1891,6 +1894,1505 @@ const NEW_FACTS = [
    "sub": "Boston und Philadelphia"
   },
   "v": 2
+ },
+ {
+  "id": "natur-301",
+  "topic": "Natur",
+  "q": "Was gab es auf der Erde zuerst: Haie oder Bäume?",
+  "a": "Haie. Sie schwimmen seit rund 450 Mio. Jahren durchs Meer, die ersten Bäume wuchsen erst etwa 60 Mio. Jahre später.",
+  "hook": "Haie sind älter als Bäume: Es gab sie schon rund 60 Millionen Jahre, bevor der erste Baum wuchs.",
+  "body": "Die ältesten Hai-Funde (vor allem Schuppen) sind rund 450 Millionen Jahre alt und stammen aus dem Ordovizium. Die ersten echten Bäume tauchten erst im Mitteldevon vor etwa 385 bis 390 Millionen Jahren auf. Davor bestand das Leben an Land aus Moosen und Pflanzen, die nur wenige Zentimeter hoch waren. Haie haben seitdem fünf Massenaussterben überlebt.",
+  "ice": "Haie gab es schon, als an Land noch kein einziger Baum stand.",
+  "src": [
+   "Live Science: Are sharks really older than trees?",
+   "https://www.livescience.com/animals/sharks/are-sharks-really-older-than-trees"
+  ],
+  "art": {
+   "t": "bars",
+   "rows": [
+    {
+     "label": "Haie",
+     "v": 450,
+     "text": "≈ 450 Mio. J.",
+     "hl": true
+    },
+    {
+     "label": "Bäume",
+     "v": 385,
+     "text": "≈ 385 Mio. J."
+    }
+   ],
+   "cap": "seit wann es sie gibt"
+  },
+  "v": 3
+ },
+ {
+  "id": "natur-302",
+  "topic": "Natur",
+  "q": "Wer lebte zeitlich näher am T. rex: der Stegosaurus oder du?",
+  "a": "Du. Zwischen T. rex und Stegosaurus liegen rund 80 Mio. Jahre, zwischen T. rex und heute nur etwa 66 Mio.",
+  "hook": "Der T. rex lebte zeitlich näher an uns Menschen als am Stegosaurus.",
+  "body": "Der Stegosaurus lebte im späten Jura vor etwa 155 bis 150 Millionen Jahren. Der Tyrannosaurus rex tauchte erst vor rund 68 Millionen Jahren auf und starb vor 66 Millionen Jahren mit dem Asteroideneinschlag aus. Für einen T. rex war der Stegosaurus also ein längst vergessenes Fossil. Die beiden Filmstars sind sich nie begegnet.",
+  "ice": "Für den T. rex war der Stegosaurus schon uralte Geschichte, älter als der T. rex für uns.",
+  "src": [
+   "Smithsonian Magazine: On Dinosaur Time",
+   "https://www.smithsonianmag.com/science-nature/on-dinosaur-time-65556840/"
+  ],
+  "art": {
+   "t": "bars",
+   "rows": [
+    {
+     "label": "Stegosaurus → T. rex",
+     "v": 80,
+     "text": "≈ 80 Mio. J."
+    },
+    {
+     "label": "T. rex → heute",
+     "v": 66,
+     "text": "≈ 66 Mio. J.",
+     "hl": true
+    }
+   ],
+   "cap": "zeitlicher Abstand"
+  },
+  "v": 3
+ },
+ {
+  "id": "all-301",
+  "topic": "Weltraum",
+  "q": "Pluto wurde 1930 entdeckt. Wie viele Runden um die Sonne hat er seitdem gedreht?",
+  "a": "Keine einzige. Ein Pluto-Jahr dauert 248 Erdjahre, die erste volle Runde seit der Entdeckung ist erst 2178 fertig.",
+  "hook": "Seit seiner Entdeckung 1930 hat Pluto die Sonne noch kein einziges Mal umrundet.",
+  "body": "Clyde Tombaugh entdeckte Pluto am 18. Februar 1930 am Lowell-Observatorium in Arizona. Für eine Umrundung der Sonne braucht der Zwergplanet rund 248 Erdjahre. Erst am 23. März 2178 steht er wieder dort, wo er bei seiner Entdeckung war. Er wurde also 2006 zum Zwergplaneten herabgestuft, bevor er auch nur ein Drittel seines ersten „Entdeckungsjahrs“ geschafft hatte.",
+  "ice": "Pluto ist seit seiner Entdeckung noch nicht einmal einmal um die Sonne gekommen.",
+  "src": [
+   "Live Science: Pluto's first complete orbit since discovery",
+   "https://www.livescience.com/33390-pluto-first-complete-orbit.html"
+  ],
+  "art": {
+   "t": "timeline",
+   "items": [
+    {
+     "y": 1930,
+     "label": "entdeckt"
+    },
+    {
+     "y": 2006,
+     "label": "herabgestuft"
+    },
+    {
+     "y": 2178,
+     "label": "1. Runde fertig"
+    }
+   ],
+   "cap": "ein Pluto-Jahr = 248 Erdjahre"
+  },
+  "v": 3
+ },
+ {
+  "id": "all-302",
+  "topic": "Weltraum",
+  "q": "Was dauert auf der Venus länger: ein Tag oder ein Jahr?",
+  "a": "Der Tag. Für eine Drehung um sich selbst braucht die Venus 243 Erdtage, für eine Runde um die Sonne nur 225.",
+  "hook": "Auf der Venus dauert eine Drehung um die eigene Achse länger als ein ganzes Jahr.",
+  "body": "Die Venus dreht sich extrem langsam und dazu noch rückwärts: Eine Umdrehung um die eigene Achse dauert rund 243 Erdtage, eine Umrundung der Sonne nur etwa 225. Weil sie sich falsch herum dreht, geht die Sonne dort im Westen auf und im Osten unter. Von Sonnenaufgang zu Sonnenaufgang vergehen wegen der Bahnbewegung trotzdem „nur“ etwa 117 Erdtage.",
+  "ice": "Auf der Venus hast du schneller Geburtstag, als sich der Planet einmal um sich selbst dreht.",
+  "src": [
+   "NASA Space Place: All About Venus",
+   "https://spaceplace.nasa.gov/all-about-venus/"
+  ],
+  "art": {
+   "t": "bars",
+   "rows": [
+    {
+     "label": "1 Drehung (Tag)",
+     "v": 243,
+     "text": "243 Tage",
+     "hl": true
+    },
+    {
+     "label": "1 Sonnenrunde (Jahr)",
+     "v": 225,
+     "text": "225 Tage"
+    }
+   ],
+   "cap": "Venus, in Erdtagen"
+  },
+  "v": 3
+ },
+ {
+  "id": "orte-301",
+  "topic": "Orte",
+  "q": "Was ist breiter: Australien oder der Mond?",
+  "a": "Australien. Von Ost nach West misst es rund 4.000 km, der Mond hat nur 3.474 km Durchmesser.",
+  "hook": "Australien ist breiter als der Mond.",
+  "body": "Der Mond hat einen Durchmesser von etwa 3.474 Kilometern. Australien misst von seinem westlichsten bis zum östlichsten Punkt rund 4.000 Kilometer. Natürlich ist der Mond als Kugel viel größer: Seine Oberfläche ist etwa fünfmal so groß wie Australien. Aber legt man ihn als Scheibe auf die Landkarte, ragt Australien links und rechts darüber hinaus.",
+  "ice": "Wenn du den Mond auf Australien legst, schaut an beiden Seiten noch Land raus.",
+  "src": [
+   "The Conversation: How big is the Moon? Let me compare",
+   "https://theconversation.com/how-big-is-the-moon-let-me-compare-118840"
+  ],
+  "art": {
+   "t": "bars",
+   "rows": [
+    {
+     "label": "Australien (Ost–West)",
+     "v": 4000,
+     "text": "≈ 4.000 km",
+     "hl": true
+    },
+    {
+     "label": "Mond (Durchmesser)",
+     "v": 3474,
+     "text": "3.474 km"
+    }
+   ],
+   "cap": "Breite im Vergleich"
+  },
+  "v": 3
+ },
+ {
+  "id": "orte-302",
+  "topic": "Orte",
+  "q": "Wer sind deine nächsten Nachbarn am einsamsten Punkt der Weltmeere?",
+  "a": "Oft die Astronauten auf der ISS: Sie fliegen rund 400 km hoch, das nächste Land ist über 2.600 km entfernt.",
+  "hook": "Am Point Nemo im Pazifik sind die nächsten Menschen oft Astronauten im All.",
+  "body": "Point Nemo im Südpazifik ist der Ort im Meer, der am weitesten von jedem Land entfernt ist: rund 2.688 Kilometer bis zu den nächsten Inseln. Die Internationale Raumstation kreist in etwa 400 Kilometern Höhe. Wenn sie darüber fliegt, sind ihre Crewmitglieder die nächsten Menschen. Weil dort niemand wohnt, lassen Raumfahrtagenturen ausgediente Raumschiffe gezielt in dieser Gegend abstürzen.",
+  "ice": "Am Point Nemo sind die nächsten Menschen nicht an Land, sondern über dir im Weltall.",
+  "src": [
+   "BBC Sky at Night Magazine: Point Nemo",
+   "https://www.skyatnightmagazine.com/earth-from-space/point-nemo"
+  ],
+  "art": {
+   "t": "bars",
+   "rows": [
+    {
+     "label": "ISS (nach oben)",
+     "v": 400,
+     "text": "≈ 400 km",
+     "hl": true
+    },
+    {
+     "label": "nächstes Land",
+     "v": 2688,
+     "text": "≈ 2.688 km"
+    }
+   ],
+   "cap": "Point Nemo · Südpazifik"
+  },
+  "v": 3
+ },
+ {
+  "id": "orte-303",
+  "topic": "Orte",
+  "q": "In einem Ort im Grenzgebiet entscheidet die Haustür über etwas Ungewöhnliches. Worüber?",
+  "a": "Über das Land: In Baarle zählt ein Haus zu Belgien oder zu den Niederlanden, je nachdem, wo seine Haustür liegt.",
+  "hook": "In Baarle verläuft die Grenze durch Häuser. Welches Land gilt, entscheidet die Haustür.",
+  "body": "Baarle-Hertog (Belgien) und Baarle-Nassau (Niederlande) sind ineinander verzahnt: 22 belgische Flächen liegen mitten in den Niederlanden, und in einigen davon liegen wieder niederländische Flächen. Die Grenze, markiert mit Kreuzen auf dem Pflaster, läuft durch Cafés, Läden und Wohnzimmer. Für Adresse und Steuern zählt, auf welcher Seite die Haustür liegt. Manche Bewohner haben ihre Tür schon versetzt, um das Land zu wechseln.",
+  "ice": "In Baarle kannst du das Land wechseln, indem du deine Haustür versetzt.",
+  "src": [
+   "The Brussels Times: The house with a border running through the front door",
+   "https://www.brusselstimes.com/1987760/hidden-belgium-the-house-with-a-border-running-through-the-front-door"
+  ],
+  "art": {
+   "t": "duo",
+   "a": {
+    "icon": "flag",
+    "label": "Belgien"
+   },
+   "op": "|",
+   "b": {
+    "icon": "flag",
+    "label": "Niederlande"
+   },
+   "cap": "die Haustür entscheidet · Baarle"
+  },
+  "v": 3
+ },
+ {
+  "id": "pol-301",
+  "topic": "Politik",
+  "q": "Eine kleine Insel wechselt alle sechs Monate etwas, was sonst nie wechselt. Was?",
+  "a": "Ihr Land. Die Fasaneninsel ist von Februar bis Juli spanisch und von August bis Januar französisch, seit 1659.",
+  "hook": "Die Fasaneninsel gehört ein halbes Jahr zu Spanien und ein halbes Jahr zu Frankreich.",
+  "body": "Die Fasaneninsel liegt im Grenzfluss Bidasoa zwischen Hendaye und Irún. 1659 wurde dort der Pyrenäenfrieden zwischen Frankreich und Spanien geschlossen. Seitdem verwalten beide Länder sie gemeinsam: Vom 1. Februar bis 31. Juli ist sie spanisch, vom 1. August bis 31. Januar französisch. Zuständig sind die Marinekommandanten von San Sebastián und Bayonne. Betreten darf man die rund 200 Meter lange Insel nur an seltenen Besuchstagen.",
+  "ice": "Es gibt eine Insel, die alle sechs Monate das Land wechselt.",
+  "src": [
+   "Euronews: Pheasant Island is about to swap nationalities again",
+   "https://www.euronews.com/2024/07/30/spanish-or-french-pheasant-island-is-about-to-swap-nationalities-again"
+  ],
+  "art": {
+   "t": "duo",
+   "a": {
+    "icon": "flag",
+    "label": "Feb–Jul: Spanien"
+   },
+   "op": "⇄",
+   "b": {
+    "icon": "flag",
+    "label": "Aug–Jan: Frankreich"
+   },
+   "cap": "Fasaneninsel · seit 1659"
+  },
+  "v": 3
+ },
+ {
+  "id": "pol-302",
+  "topic": "Politik",
+  "q": "Wie tritt ein britischer Abgeordneter zurück?",
+  "a": "Gar nicht, das ist verboten. Er lässt sich stattdessen zum Verwalter eines Landguts der Krone ernennen und fliegt dadurch raus.",
+  "hook": "Britische Abgeordnete dürfen nicht zurücktreten. Sie nehmen einen Schein-Posten an, um ihren Sitz zu verlieren.",
+  "body": "Seit einem Beschluss von 1624 darf ein Mitglied des Unterhauses sein Mandat nicht einfach niederlegen. Wer ein bezahltes Amt der Krone annimmt, verliert aber automatisch seinen Sitz. Deshalb gibt es zwei Schein-Ämter ohne Aufgaben: „Steward and Bailiff of the Chiltern Hundreds“ und „Steward of the Manor of Northstead“. Wer gehen will, wird darauf ernannt und gibt den Posten danach an den Nächsten weiter.",
+  "ice": "In Großbritannien kündigt man nicht als Abgeordneter, man wird zum Gutsverwalter ernannt.",
+  "src": [
+   "Hansard Society: Why can MPs not simply resign their seats?",
+   "https://www.hansardsociety.org.uk/publications/guides/why-can-mps-not-simply-resign-their-seats-why-must-they-apply-for-the-chiltern-hundreds"
+  ],
+  "art": {
+   "t": "icon",
+   "icon": "crown",
+   "label": "Chiltern Hundreds",
+   "sub": "Rücktritt verboten seit 1624"
+  },
+  "v": 3
+ },
+ {
+  "id": "tech-301",
+  "topic": "Technik",
+  "q": "Was wurde zuerst erfunden: das Faxgerät oder das Telefon?",
+  "a": "Das Fax. Alexander Bain ließ es sich 1843 patentieren, 33 Jahre vor Bells Telefon.",
+  "hook": "Das Faxgerät ist über 30 Jahre älter als das Telefon.",
+  "body": "Der schottische Uhrmacher Alexander Bain erhielt 1843 ein britisches Patent für eine Maschine, die Bilder und Schrift über Telegrafenleitungen übertragen konnte, mit Pendeln, die im Takt abtasteten. Ab 1865 lief mit dem „Pantelegraph“ von Giovanni Caselli sogar ein kommerzieller Fax-Dienst zwischen Paris und Lyon. Alexander Graham Bell bekam sein Telefon-Patent erst 1876.",
+  "ice": "Man konnte schon Bilder faxen, bevor jemand telefonieren konnte.",
+  "src": [
+   "Wikipedia: Fax (Geschichte, mit Einzelnachweisen)",
+   "https://en.wikipedia.org/wiki/Fax"
+  ],
+  "art": {
+   "t": "timeline",
+   "items": [
+    {
+     "y": 1843,
+     "label": "Fax-Patent"
+    },
+    {
+     "y": 1865,
+     "label": "Fax-Dienst"
+    },
+    {
+     "y": 1876,
+     "label": "Telefon"
+    }
+   ],
+   "cap": "erst Fax, dann Telefon"
+  },
+  "v": 3
+ },
+ {
+  "id": "tech-302",
+  "topic": "Technik",
+  "q": "Was gab es zuerst: das Feuerzeug oder das Streichholz?",
+  "a": "Das Feuerzeug. Döbereiners Feuerzeug kam 1823, das erste Reibe-Streichholz erst 1826.",
+  "hook": "Das Feuerzeug wurde vor dem Streichholz erfunden.",
+  "body": "Der Jenaer Chemiker Johann Wolfgang Döbereiner baute 1823 ein Feuerzeug: Wasserstoff strömte auf einen Platinschwamm und entzündete sich von selbst. Schon 1828 waren rund 20.000 Stück in Gebrauch. Das erste Streichholz, das man durch Reiben anzündet, erfand der englische Apotheker John Walker erst 1826. Er ließ es nie patentieren.",
+  "ice": "Das Feuerzeug ist älter als das Streichholz, und es kam aus Jena.",
+  "src": [
+   "University of Bristol, School of Chemistry: Döbereiner's Lamp",
+   "https://www.chm.bris.ac.uk/~paulmay/webprojects2001/osullivan/doblamp.htm"
+  ],
+  "art": {
+   "t": "timeline",
+   "items": [
+    {
+     "y": 1823,
+     "label": "Feuerzeug"
+    },
+    {
+     "y": 1826,
+     "label": "Streichholz"
+    }
+   ],
+   "cap": "Döbereiner vs. Walker"
+  },
+  "v": 3
+ },
+ {
+  "id": "tech-303",
+  "topic": "Technik",
+  "q": "Luftpolsterfolie war ursprünglich für etwas ganz anderes gedacht. Wofür?",
+  "a": "Als Tapete. Die Erfinder wollten 1957 eine Wand mit 3D-Struktur verkaufen. Niemand wollte sie.",
+  "hook": "Luftpolsterfolie wurde als Tapete erfunden.",
+  "body": "1957 klebten die Ingenieure Alfred Fielding und Marc Chavannes in einer Garage in New Jersey zwei Duschvorhänge so zusammen, dass Luftblasen eingeschlossen wurden. Sie wollten eine moderne Strukturtapete verkaufen, was floppte. Auch als Isolierung für Gewächshäuser lief es schlecht. Erst als IBM die Folie nutzte, um seine neuen Computer beim Transport zu schützen, wurde daraus das Geschäft der Firma Sealed Air.",
+  "ice": "Die Folie, die du zum Knallen nimmst, sollte eigentlich an die Wand.",
+  "src": [
+   "Smithsonian Magazine: The accidental invention of Bubble Wrap",
+   "https://www.smithsonianmag.com/innovation/accidental-invention-bubble-wrap-180971325/"
+  ],
+  "art": {
+   "t": "duo",
+   "a": {
+    "icon": "star",
+    "label": "geplant: Tapete"
+   },
+   "op": "→",
+   "b": {
+    "icon": "chip",
+    "label": "Erfolg: IBM-Verpackung"
+   },
+   "cap": "Luftpolsterfolie · 1957"
+  },
+  "v": 3
+ },
+ {
+  "id": "tech-304",
+  "topic": "Technik",
+  "q": "Wo wurde der Erfinder der Pringles-Dose begraben?",
+  "a": "In einer Pringles-Dose. Seine Kinder füllten einen Teil seiner Asche hinein, wie er es sich gewünscht hatte.",
+  "hook": "Der Erfinder der Pringles-Dose wurde in einer Pringles-Dose beigesetzt.",
+  "body": "Der Chemiker Fredric Baur entwarf für Procter & Gamble die Röhre, in der die gestapelten Chips nicht zerbrechen, und meldete sie 1966 zum Patent an. Er war so stolz darauf, dass er bestimmte, in einer beerdigt zu werden. Als er 2008 mit 89 Jahren starb, kauften seine Kinder auf dem Weg zur Bestattung eine Dose. Ein Teil der Asche kam hinein, der Rest in eine normale Urne.",
+  "ice": "Der Mann hinter der Pringles-Dose liegt heute selbst in einer.",
+  "src": [
+   "TIME: The Man Buried in a Pringles Can",
+   "https://time.com/archive/6904379/the-man-buried-in-a-pringles-can"
+  ],
+  "art": {
+   "t": "icon",
+   "icon": "bottle",
+   "label": "Fredric Baur, 1918–2008",
+   "sub": "beigesetzt in seiner Erfindung"
+  },
+  "v": 3
+ },
+ {
+  "id": "tech-305",
+  "topic": "Technik",
+  "q": "Als was startete YouTube im Februar 2005?",
+  "a": "Als Dating-Seite. Der Slogan war „Tune In, Hook Up“, doch niemand lud Flirt-Videos hoch.",
+  "hook": "YouTube war ursprünglich als Video-Dating-Seite gedacht.",
+  "body": "Die Domain youtube.com wurde am Valentinstag 2005 registriert. Die Gründer Chad Hurley, Steve Chen und Jawed Karim stellten sich eine Plattform vor, auf der man sich per Video vorstellt und Partner sucht. Laut Chen boten sie Frauen über Craigslist sogar 20 Dollar pro Video an, doch es meldete sich niemand. Also öffneten sie die Seite für alle Videos. Das erste war Karims 19-Sekunden-Clip aus dem Zoo von San Diego.",
+  "ice": "YouTube sollte eigentlich Tinder mit Videos werden.",
+  "src": [
+   "VICE: 10 years ago today, YouTube launched as a dating website",
+   "https://vice.com/en/article/10-years-ago-today-youtube-launched-as-a-dating-website"
+  ],
+  "art": {
+   "t": "bignum",
+   "big": "14.02.",
+   "unit": "2005",
+   "cap": "youtube.com registriert · Valentinstag",
+   "sub": "Slogan: „Tune In, Hook Up“"
+  },
+  "v": 3
+ },
+ {
+  "id": "tech-306",
+  "topic": "Technik",
+  "q": "Was war das erste Produkt, das auf eBay verkauft wurde?",
+  "a": "Ein kaputter Laserpointer, für 14,83 Dollar. Gründer Pierre Omidyar konnte selbst kaum glauben, dass jemand ihn wollte.",
+  "hook": "Der erste Verkauf auf eBay war ein kaputter Laserpointer für 14,83 Dollar.",
+  "body": "Im September 1995 startete Pierre Omidyar seine Auktionsseite „AuctionWeb“ als Hobbyprojekt und stellte zum Test seinen defekten Laserpointer ein. Er ging für 14,83 Dollar weg. Omidyar fragte beim Käufer nach, ob er wisse, dass das Gerät kaputt ist. Laut der Firmengeschichte war die Antwort sinngemäß: Er sammle kaputte Laserpointer. Aus AuctionWeb wurde eBay.",
+  "ice": "eBay begann damit, dass jemand Geld für einen kaputten Laserpointer bezahlte.",
+  "src": [
+   "eBay Inc.: Meet the Buyer of the Broken Laser Pointer",
+   "https://www.ebayinc.com/stories/news/meet-the-buyer-of-the-broken-laser-pointer/"
+  ],
+  "art": {
+   "t": "bignum",
+   "big": "14,83",
+   "unit": "$",
+   "cap": "erster Verkauf · AuctionWeb 1995",
+   "sub": "ein kaputter Laserpointer"
+  },
+  "v": 3
+ },
+ {
+  "id": "hist-301",
+  "topic": "Geschichte",
+  "q": "Was ist älter: die Harvard-Universität oder die Infinitesimalrechnung?",
+  "a": "Harvard. Die Uni wurde 1636 gegründet, Newton und Leibniz entwickelten die Analysis erst Jahrzehnte später.",
+  "hook": "Die Harvard-Universität ist älter als die Infinitesimalrechnung.",
+  "body": "Harvard wurde 1636 gegründet und ist damit die älteste Hochschule der USA. Isaac Newton entwickelte seine „Fluxionsrechnung“ erst 1665/66, Gottfried Wilhelm Leibniz veröffentlichte seine Version 1684. Die ersten Harvard-Studenten lernten also Mathematik ohne Differential- und Integralrechnung, weil es sie schlicht noch nicht gab.",
+  "ice": "Harvard gab es schon, als noch niemand Kurvendiskussion erfunden hatte.",
+  "src": [
+   "Harvard Mathematics Department: Timeline",
+   "https://abel.math.harvard.edu/history/timeline/index.html"
+  ],
+  "art": {
+   "t": "timeline",
+   "items": [
+    {
+     "y": 1636,
+     "label": "Harvard"
+    },
+    {
+     "y": 1666,
+     "label": "Newton"
+    },
+    {
+     "y": 1684,
+     "label": "Leibniz"
+    }
+   ],
+   "cap": "erst die Uni, dann die Analysis"
+  },
+  "v": 3
+ },
+ {
+  "id": "hist-302",
+  "topic": "Geschichte",
+  "q": "Zwei Gründerväter der USA starben am selben Tag. Was war das Besondere an diesem Datum?",
+  "a": "Es war der 4. Juli 1826: genau 50 Jahre nach der Unabhängigkeitserklärung, die beide mitgestaltet hatten.",
+  "hook": "John Adams und Thomas Jefferson starben beide am 4. Juli 1826, dem 50. Jahrestag der Unabhängigkeit.",
+  "body": "Jefferson schrieb die Unabhängigkeitserklärung, Adams setzte sie im Kongress mit durch. Später waren sie erbitterte Rivalen, dann wieder Brieffreunde. Am 4. Juli 1826 starb Jefferson mittags in Monticello, Adams wenige Stunden später in Massachusetts. Überliefert sind seine letzten Worte: „Thomas Jefferson lebt noch.“ Fünf Jahre später starb auch James Monroe an einem 4. Juli.",
+  "ice": "Die beiden Erzrivalen starben am selben Tag, ausgerechnet am 50. Geburtstag der USA.",
+  "src": [
+   "Library of Congress: Deaths of John Adams and Thomas Jefferson on July 4th",
+   "https://blogs.loc.gov/headlinesandheroes/2022/07/deaths-of-john-adams-and-thomas-jefferson-on-july-4th/"
+  ],
+  "art": {
+   "t": "bignum",
+   "big": "4. Juli",
+   "unit": "1826",
+   "cap": "Adams und Jefferson sterben",
+   "sub": "50 Jahre nach der Unabhängigkeitserklärung"
+  },
+  "v": 3
+ },
+ {
+  "id": "hist-303",
+  "topic": "Geschichte",
+  "q": "Was unterzeichnete Abraham Lincoln an dem Tag, an dem er erschossen wurde?",
+  "a": "Laut Unterlagen des Nationalarchivs die Gründung des Secret Service. Der sollte aber Falschgeld jagen, nicht ihn schützen.",
+  "hook": "Lincoln brachte den Secret Service am Tag seiner Ermordung auf den Weg. Personenschutz für Präsidenten gab es erst 1901.",
+  "body": "Am 14. April 1865 gab Lincoln grünes Licht für eine neue Behörde im Finanzministerium. Ihr Auftrag: Falschgeld bekämpfen, denn damals war ein großer Teil der umlaufenden Banknoten gefälscht. Am Abend wurde er im Ford's Theatre erschossen. Offiziell gegründet wurde der Secret Service am 5. Juli 1865. Präsidenten schützt er erst seit 1901, nach der Ermordung von William McKinley.",
+  "ice": "Lincoln gründete am Tag seiner Ermordung den Secret Service, nur leider gegen Geldfälscher.",
+  "src": [
+   "Snopes: Did Lincoln create the Secret Service the day he was killed?",
+   "https://www.snopes.com/fact-check/lincoln-created-secret-service-day-he-was-killed/"
+  ],
+  "art": {
+   "t": "timeline",
+   "items": [
+    {
+     "y": 1865,
+     "label": "gegen Falschgeld"
+    },
+    {
+     "y": 1901,
+     "label": "Schutz für Präsidenten"
+    }
+   ],
+   "cap": "U.S. Secret Service"
+  },
+  "v": 3
+ },
+ {
+  "id": "hist-304",
+  "topic": "Geschichte",
+  "q": "Wie lange war die Cheops-Pyramide das höchste Bauwerk der Welt?",
+  "a": "Rund 3.800 Jahre. Erst 1311 wurde sie von der Turmspitze der Kathedrale von Lincoln in England überholt.",
+  "hook": "Die Cheops-Pyramide war rund 3.800 Jahre lang das höchste Bauwerk der Welt.",
+  "body": "Die Große Pyramide von Gizeh wurde um 2560 v. Chr. fertig und war ursprünglich etwa 146 Meter hoch. Erst als 1311 der Vierungsturm der Kathedrale von Lincoln eine hölzerne, mit Blei verkleidete Spitze bekam, stand ein Gebäude höher, mit rund 160 Metern. Die Spitze stürzte 1548 bei einem Sturm ein. Zum Vergleich: Wolkenkratzer lösen sich heute oft nach wenigen Jahren als Rekordhalter ab.",
+  "ice": "Fast 4.000 Jahre lang hat niemand höher gebaut als die Ägypter.",
+  "src": [
+   "History Revealed: What overtook the Great Pyramid as the tallest manmade structure?",
+   "https://www.historyrevealed.com/feature/what-overtook-the-great-pyramid-of-giza-as-the-tallest-manmade-structure/"
+  ],
+  "art": {
+   "t": "bignum",
+   "big": "3.800",
+   "unit": "Jahre",
+   "cap": "Rekord als höchstes Bauwerk",
+   "sub": "2560 v. Chr. bis 1311"
+  },
+  "v": 3
+ },
+ {
+  "id": "hist-305",
+  "topic": "Geschichte",
+  "q": "Das wohl meistgesagte Wort der Welt begann als Zeitungswitz. Welches?",
+  "a": "„OK“. Es stand 1839 in einer Bostoner Zeitung als absichtlich falsch geschriebene Abkürzung für „oll korrect“.",
+  "hook": "„OK“ begann 1839 als Witz: eine absichtlich falsch geschriebene Abkürzung für „all correct“.",
+  "body": "In den 1830ern war es in Bostoner Zeitungen Mode, Abkürzungen falsch geschriebener Ausdrücke zu erfinden, etwa „K.Y.“ für „know yuse“. Am 23. März 1839 schrieb die Boston Morning Post „o.k.“ für „oll korrect“. Fast alle dieser Witze verschwanden, nur dieser blieb. Geholfen hat der Wahlkampf 1840: Präsident Martin Van Buren, Spitzname „Old Kinderhook“, warb mit „O.K.“-Klubs.",
+  "ice": "OK ist eigentlich ein Rechtschreibwitz aus Boston von 1839.",
+  "src": [
+   "Merriam-Webster: The Hilarious History of 'OK'",
+   "https://www.merriam-webster.com/wordplay/the-hilarious-history-of-ok-okay"
+  ],
+  "art": {
+   "t": "bignum",
+   "big": "o.k.",
+   "unit": "",
+   "cap": "Boston Morning Post · 23. März 1839",
+   "sub": "„oll korrect“"
+  },
+  "v": 3
+ },
+ {
+  "id": "bball-301",
+  "topic": "Basketball",
+  "q": "Warum war Dunken im US-College-Basketball fast zehn Jahre lang verboten?",
+  "a": "Es wurde 1967 verboten, und das gilt weithin als Reaktion auf einen einzigen Spieler: Lew Alcindor, später Kareem Abdul-Jabbar.",
+  "hook": "Von 1967 bis 1976 war Dunken im College-Basketball verboten, wohl wegen eines einzigen Spielers.",
+  "body": "Lew Alcindor dominierte mit UCLA den College-Basketball so sehr, dass die Regelkommission 1967 den Dunk verbot. Offiziell ging es um Verletzungen und kaputte Körbe, doch das Verbot wurde schnell „Alcindor-Regel“ genannt. Er reagierte, indem er einen Wurf perfektionierte, den man nicht verbieten konnte: den Skyhook. Mit ihm wurde er später als Kareem Abdul-Jabbar NBA-Rekordscorer. Erst 1976 war Dunken wieder erlaubt.",
+  "ice": "Das College-Verbot gegen Dunks hat Kareem erst zu seinem Skyhook gebracht.",
+  "src": [
+   "NCAA News Archive: Chronicle of the jam",
+   "https://ncaanewsarchive.s3.amazonaws.com/2007/Association-wide/chronicle-of-the-jam---07-30-07-ncaa-news.html"
+  ],
+  "art": {
+   "t": "timeline",
+   "items": [
+    {
+     "y": 1967,
+     "label": "Dunk verboten"
+    },
+    {
+     "y": 1976,
+     "label": "wieder erlaubt"
+    }
+   ],
+   "cap": "die „Alcindor-Regel“"
+  },
+  "v": 3
+ },
+ {
+  "id": "bball-302",
+  "topic": "Basketball",
+  "q": "Wie viele Dreier traf Shaquille O’Neal in 19 NBA-Saisons?",
+  "a": "Genau einen. Er warf 22-mal von draußen, getroffen hat er 1996 gegen Milwaukee, ein einziges Mal.",
+  "hook": "Shaquille O’Neal traf in 19 NBA-Saisons und über 28.000 Punkten genau einen Dreier.",
+  "body": "O’Neal erzielte in seiner Karriere 28.596 Punkte, fast alle direkt am Korb. Von jenseits der Dreierlinie versuchte er es nur 22-mal. Der einzige Treffer gelang ihm am 16. Februar 1996 für Orlando gegen die Milwaukee Bucks. Seine Quote: 4,5 Prozent. Zum Vergleich: Stephen Curry trifft über 40 Prozent seiner Dreier.",
+  "ice": "Shaq hat in 19 Jahren NBA genau einen Dreier getroffen.",
+  "src": [
+   "FOX Sports: One and done, 20 years ago Shaq made his only 3-pointer",
+   "https://www.foxsports.com/stories/nba/one-done-20-years-ago-shaq-made-his-only-3-pointer"
+  ],
+  "art": {
+   "t": "bignum",
+   "big": "1",
+   "unit": "von 22",
+   "cap": "Shaqs Dreier in 19 Saisons",
+   "sub": "16.02.1996 gegen Milwaukee"
+  },
+  "v": 3
+ },
+ {
+  "id": "geld-301",
+  "topic": "Geld",
+  "q": "Wie schnell verdoppelten sich die Preise in Ungarn im Juli 1946?",
+  "a": "Etwa alle 15 Stunden. Es ist die schlimmste je gemessene Inflation, schlimmer als in Weimar oder Simbabwe.",
+  "hook": "In Ungarn verdoppelten sich 1946 die Preise etwa alle 15 Stunden.",
+  "body": "Nach dem Zweiten Weltkrieg stürzte die ungarische Währung Pengő völlig ab. Im Juli 1946 lag die Monatsinflation bei rund 41,9 Billiarden Prozent. Die Zentralbank druckte zuletzt einen Schein über 100 Trillionen Pengő, eine 1 mit 20 Nullen. Es ist der höchste Nennwert, der je ausgegeben wurde. Am 1. August 1946 ersetzte der Forint den Pengő.",
+  "ice": "Wer in Ungarn 1946 morgens einkaufte, zahlte abends das Doppelte.",
+  "src": [
+   "Guinness World Records: Highest inflation rate (ever)",
+   "https://www.guinnessworldrecords.com/world-records/762605-highest-inflation-rate-ever"
+  ],
+  "art": {
+   "t": "bignum",
+   "big": "15",
+   "unit": "Std.",
+   "cap": "Preise verdoppelt · Ungarn, Juli 1946",
+   "sub": "Rekord-Inflation"
+  },
+  "v": 3
+ },
+ {
+  "id": "geld-302",
+  "topic": "Geld",
+  "q": "Diebe stahlen 2017 eine Münze aus einem Berliner Museum. Was war das Problem beim Abtransport?",
+  "a": "Sie wog 100 Kilo. Die Täter schoben die Goldmünze mit einer Schubkarre weg, gefunden wurde sie nie.",
+  "hook": "Aus dem Berliner Bode-Museum wurde 2017 eine 100 Kilo schwere Goldmünze geklaut, per Schubkarre.",
+  "body": "Die kanadische „Big Maple Leaf“ besteht aus 100 Kilogramm reinem Gold, hat 53 Zentimeter Durchmesser und einen Nennwert von einer Million Dollar. Am 27. März 2017 stiegen nachts Diebe über ein Fenster ins Bode-Museum ein, rollten die Münze mit einer Schubkarre über Bahngleise davon und ließen sie über ein Seil hinab. Drei junge Männer wurden 2020 verurteilt. Die Münze tauchte nie wieder auf und wurde vermutlich zerteilt.",
+  "ice": "Jemand hat in Berlin eine Münze geklaut, die so schwer war, dass er eine Schubkarre brauchte.",
+  "src": [
+   "LBMA: Theft of 100 kg Maple Leaf from the Bode Museum in Berlin",
+   "https://www.lbma.org.uk/wonders-of-gold/items/theft-of-100-kg-maple-leaf-from-the-bode-museum-in-berlin"
+  ],
+  "art": {
+   "t": "bignum",
+   "big": "100",
+   "unit": "kg",
+   "cap": "Goldmünze · Bode-Museum 2017",
+   "sub": "nie wieder aufgetaucht"
+  },
+  "v": 3
+ },
+ {
+  "id": "inv-301",
+  "topic": "Invest",
+  "q": "Apple hatte 1976 einen dritten Gründer. Warum kennt ihn niemand?",
+  "a": "Ronald Wayne verkaufte seine 10 % nach zwölf Tagen für 800 Dollar. Auf dem Papier wären sie heute Hunderte Milliarden wert.",
+  "hook": "Der dritte Apple-Gründer verkaufte seinen 10-%-Anteil nach zwölf Tagen für 800 Dollar.",
+  "body": "Am 1. April 1976 gründeten Steve Jobs, Steve Wozniak und Ronald Wayne Apple. Wayne, mit 41 Jahren der Älteste, bekam 10 Prozent, schrieb den Gesellschaftervertrag und zeichnete das erste Logo. Weil er fürchtete, mit seinem Privatvermögen für Schulden zu haften, stieg er nach zwölf Tagen für 800 Dollar aus. Später erhielt er noch 1.500 Dollar für den Verzicht auf alle Ansprüche. Er sagt, er bereue nichts.",
+  "ice": "Der dritte Apple-Gründer hat seinen Anteil für 800 Dollar zurückgegeben.",
+  "src": [
+   "Fortune: Apple cofounder Ronald Wayne sold his 10% stake for $800",
+   "https://fortune.com/article/apple-cofounder-sold-10-percent-stake-for-800-dollars-would-be-worth-400-billion-today/"
+  ],
+  "art": {
+   "t": "bignum",
+   "big": "800",
+   "unit": "$",
+   "cap": "für 10 % von Apple · 1976",
+   "sub": "nach 12 Tagen verkauft"
+  },
+  "v": 3
+ },
+ {
+  "id": "inv-302",
+  "topic": "Invest",
+  "q": "Warum kaufte Warren Buffett ausgerechnet die marode Textilfirma Berkshire Hathaway?",
+  "a": "Aus Trotz. Der Chef bot ihm einen achtel Dollar weniger pro Aktie als versprochen, da kaufte Buffett die Firma und feuerte ihn.",
+  "hook": "Buffett kaufte Berkshire Hathaway aus Rache, weil man ihn um einen achtel Dollar pro Aktie prellen wollte.",
+  "body": "Anfang der 1960er kaufte Buffett Aktien der kriselnden Textilfabrik. Chef Seabury Stanton versprach ihm mündlich, sie für 11,50 Dollar zurückzukaufen, bot dann aber nur 11,375 Dollar. Buffett ärgerte sich so, dass er stattdessen die Mehrheit kaufte und Stanton 1965 absetzte. Das Textilgeschäft blieb ein Verlustbringer. Buffett nannte den Kauf 2010 seinen „200-Milliarden-Dollar-Fehler“, weil er das Geld besser direkt in Versicherungen gesteckt hätte.",
+  "ice": "Das berühmteste Investment-Unternehmen der Welt verdankt seinen Namen einem Wutkauf.",
+  "src": [
+   "CNBC: Buffett says buying Berkshire Hathaway was $200 billion blunder",
+   "https://www.cnbc.com/2010/10/18/warren-buffett-buying-berkshire-hathaway-was-200-billion-blunder.html"
+  ],
+  "art": {
+   "t": "bars",
+   "rows": [
+    {
+     "label": "versprochen",
+     "v": 11.5,
+     "text": "11,50 $"
+    },
+    {
+     "label": "angeboten",
+     "v": 11.375,
+     "text": "11,375 $",
+     "hl": true
+    }
+   ],
+   "cap": "der Achtel-Dollar, der Berkshire schuf"
+  },
+  "v": 3
+ },
+ {
+  "id": "inv-303",
+  "topic": "Invest",
+  "q": "Eine Firma hielt über 1.400 Jahre durch, Kriege und Erdbeben inklusive. Was brachte sie am Ende zu Fall?",
+  "a": "Die japanische Immobilienblase. Kongō Gumi, gegründet 578, verspekulierte sich in den 1980ern und wurde 2006 übernommen.",
+  "hook": "Die älteste Firma der Welt überstand über 1.400 Jahre und scheiterte dann an der Immobilienblase der 1980er.",
+  "body": "Kongō Gumi wurde im Jahr 578 in Osaka gegründet, um den buddhistischen Tempel Shitennō-ji zu bauen. Über 40 Generationen lang baute die Familie Tempel und Schreine. In der japanischen Blasenzeit der 1980er nahm die Firma Kredite für Immobilienprojekte auf. Als die Preise einbrachen, blieben die Schulden. 2006 wurde Kongō Gumi von der Takamatsu-Gruppe übernommen und besteht als Tochterfirma weiter.",
+  "ice": "Über 1.400 Jahre hielt die älteste Firma der Welt durch, bis sie in Immobilien investierte.",
+  "src": [
+   "Wikipedia: Kongō Gumi (mit Einzelnachweisen)",
+   "https://en.wikipedia.org/wiki/Kong%C5%8D_Gumi"
+  ],
+  "art": {
+   "t": "timeline",
+   "items": [
+    {
+     "y": 578,
+     "label": "gegründet"
+    },
+    {
+     "y": 1990,
+     "label": "Blase platzt"
+    },
+    {
+     "y": 2006,
+     "label": "übernommen"
+    }
+   ],
+   "cap": "Kongō Gumi · Osaka"
+  },
+  "v": 3
+ },
+ {
+  "id": "scifi-301",
+  "topic": "Sci-Fi",
+  "q": "Wofür steht das Wort „Taser“?",
+  "a": "Für „Thomas A. Swift’s Electric Rifle“, benannt nach einem Jugend-Abenteuerroman von 1911.",
+  "hook": "„Taser“ ist eine Abkürzung für das Elektrogewehr aus einem Jugendroman von 1911.",
+  "body": "Der NASA-Forscher Jack Cover entwickelte ab den späten 1960ern eine Elektroschockwaffe. Als Kind hatte er die Tom-Swift-Bücher gelesen, darunter „Tom Swift and His Electric Rifle“ von 1911. Er benannte seine Erfindung danach. Weil „TSER“ sich schlecht aussprechen ließ, gab er dem Helden einfach einen zweiten Vornamen: Thomas A. Swift. Im Buch hat Tom Swift gar kein „A.“.",
+  "ice": "Der Taser ist nach einem erfundenen Elektrogewehr aus einem Kinderbuch benannt.",
+  "src": [
+   "Britannica: TASER (electronic control device)",
+   "https://www.britannica.com/topic/TASER"
+  ],
+  "art": {
+   "t": "icon",
+   "icon": "book",
+   "label": "Thomas A. Swift’s Electric Rifle",
+   "sub": "T · A · S · E · R"
+  },
+  "v": 3
+ },
+ {
+  "id": "scifi-302",
+  "topic": "Sci-Fi",
+  "q": "Fast 20 Verlage lehnten „Dune“ ab. Welcher Verlag brachte es dann heraus?",
+  "a": "Chilton, ein Verlag für Auto-Reparaturhandbücher. Es wurde der meistverkaufte Science-Fiction-Roman aller Zeiten.",
+  "hook": "„Dune“ erschien zuerst bei einem Verlag für Auto-Reparaturhandbücher.",
+  "body": "Frank Herberts Roman war vielen Verlagen zu lang und zu kompliziert, rund 20 sagten ab. Der Lektor Sterling Lanier arbeitete bei Chilton Books, bekannt für Werkstatthandbücher, und überzeugte seinen Chef. 1965 erschien „Dune“ dort in kleiner Auflage. Es verkaufte sich zunächst schleppend, Lanier verlor seinen Job. Heute gilt „Dune“ als meistverkaufter Science-Fiction-Roman der Geschichte.",
+  "ice": "Der größte Sci-Fi-Roman aller Zeiten kam aus einem Verlag für Autohandbücher.",
+  "src": [
+   "SFWA: How to Fix Your Ornithopter, the unlikely publishing history of Dune",
+   "https://sfwa.org/2024/02/27/how-to-fix-your-ornithopter-the-unlikely-publishing-history-of-dune/"
+  ],
+  "art": {
+   "t": "duo",
+   "a": {
+    "icon": "book",
+    "label": "Werkstatthandbücher"
+   },
+   "op": "→",
+   "b": {
+    "icon": "star",
+    "label": "Dune, 1965"
+   },
+   "cap": "Chilton Books"
+  },
+  "v": 3
+ },
+ {
+  "id": "orte-304",
+  "topic": "Orte",
+  "q": "Welcher Berggipfel ist dem Weltall am nächsten?",
+  "a": "Nicht der Everest, sondern der Chimborazo in Ecuador: Sein Gipfel liegt über 2 km weiter vom Erdmittelpunkt entfernt.",
+  "hook": "Der Gipfel, der dem Weltall am nächsten ist, ist nicht der Everest, sondern der Chimborazo in Ecuador.",
+  "body": "Die Erde ist keine perfekte Kugel: Am Äquator ist sie dicker als an den Polen. Der Chimborazo ist mit 6.268 m über dem Meer zwar über 2.500 m niedriger als der Everest, liegt aber fast auf dem Äquator. Laut der US-Behörde NOAA ist sein Gipfel deshalb über 2.072 m weiter vom Erdmittelpunkt entfernt als der des Everest.",
+  "ice": "Wer dem Weltall am nächsten sein will, muss nicht auf den Everest, sondern nach Ecuador.",
+  "src": [
+   "NOAA Ocean Service: What is the highest point on Earth as measured from Earth's center?",
+   "https://oceanservice.noaa.gov/facts/highestpoint.html"
+  ],
+  "art": {
+   "t": "bars",
+   "rows": [
+    {
+     "label": "Chimborazo",
+     "v": 6384.4,
+     "text": "6.384 km",
+     "hl": true
+    },
+    {
+     "label": "Everest",
+     "v": 6382.3,
+     "text": "6.382 km"
+    }
+   ],
+   "cap": "Abstand Gipfel – Erdmittelpunkt"
+  },
+  "v": 3
+ },
+ {
+  "id": "orte-305",
+  "topic": "Orte",
+  "q": "Was liegt weiter westlich: Los Angeles an der Pazifikküste oder Reno in Nevada?",
+  "a": "Reno. Weil die Westküste schräg verläuft, liegt die Casino-Stadt im Landesinneren westlicher als L.A.",
+  "hook": "Reno in Nevada liegt weiter westlich als Los Angeles am Pazifik.",
+  "body": "Kaliforniens Küste verläuft nicht senkrecht, sondern schräg nach Südosten. Los Angeles liegt auf etwa 118,2° westlicher Länge, Reno auf etwa 119,8°. Damit liegt die Stadt in der Wüste von Nevada rund 140 km weiter westlich als die Metropole am Pazifik. Auch Carson City, die Hauptstadt Nevadas, liegt westlich von L.A.",
+  "ice": "Fahr von L.A. nach Reno, und du fährst nach Westen. Ein bisschen jedenfalls.",
+  "src": [
+   "The Nevada Independent: Are there 6 state capitals west of Los Angeles?",
+   "https://thenevadaindependent.com/article/are-there-6-state-capitals-west-of-los-angeles"
+  ],
+  "art": {
+   "t": "bars",
+   "rows": [
+    {
+     "label": "Reno",
+     "v": 119.8,
+     "text": "119,8° W",
+     "hl": true
+    },
+    {
+     "label": "Los Angeles",
+     "v": 118.2,
+     "text": "118,2° W"
+    }
+   ],
+   "cap": "Geografische Länge"
+  },
+  "v": 3
+ },
+ {
+  "id": "orte-306",
+  "topic": "Orte",
+  "q": "Zwei Inseln liegen knapp 4 km auseinander. Was trennt sie trotzdem fast um einen ganzen Tag?",
+  "a": "Die Datumsgrenze. Die russische Insel ist der amerikanischen 21 Stunden voraus.",
+  "hook": "Zwischen der russischen und der amerikanischen Diomedes-Insel liegen knapp 4 km und 21 Stunden Zeitunterschied.",
+  "body": "Die Diomedes-Inseln liegen mitten in der Beringstraße. Groß-Diomedes gehört zu Russland, Klein-Diomedes zu den USA, dazwischen verlaufen die Staatsgrenze und die Datumsgrenze. Bei rund 3,8 km Abstand ist es auf der russischen Insel bereits der nächste Tag. Deshalb heißen sie auch „Morgen-Insel“ und „Gestern-Insel“. Im Winter friert das Meer dazwischen manchmal zu.",
+  "ice": "Zwischen Russland und den USA liegen an einer Stelle nur 4 km, aber fast ein ganzer Tag.",
+  "src": [
+   "Wikipedia: Diomede Islands (mit Einzelnachweisen)",
+   "https://en.wikipedia.org/wiki/Diomede_Islands"
+  ],
+  "art": {
+   "t": "bignum",
+   "big": "21",
+   "unit": "Stunden",
+   "cap": "Diomedes-Inseln · Beringstraße",
+   "sub": "auf knapp 4 km Abstand"
+  },
+  "v": 3
+ },
+ {
+  "id": "orte-307",
+  "topic": "Orte",
+  "q": "Welcher US-Bundesstaat liegt am weitesten im Osten?",
+  "a": "Alaska. Seine Aleuten-Inseln reichen über den 180. Längengrad, also ist es zugleich der westlichste Staat.",
+  "hook": "Alaska ist der nördlichste, westlichste und, streng genommen, auch der östlichste US-Bundesstaat.",
+  "body": "Die Inselkette der Aleuten zieht sich von Alaska weit nach Westen, über den 180. Längengrad hinaus. Die Inseln jenseits dieser Linie liegen damit auf der östlichen Hälfte der Erdkugel. Britannica nennt Alaska deshalb technisch gesehen den östlichsten und zugleich den westlichsten Bundesstaat der USA. Der nördlichste ist es ohnehin.",
+  "ice": "Der östlichste Bundesstaat der USA ist nicht Maine, sondern Alaska.",
+  "src": [
+   "Britannica: What State Is Both the US's Easternmost and Westernmost?",
+   "https://www.britannica.com/one-good-fact/what-state-is-both-the-uss-easternmost-and-westernmost"
+  ],
+  "art": {
+   "t": "icon",
+   "icon": "globe",
+   "label": "Alaska",
+   "sub": "ganz im Westen und ganz im Osten"
+  },
+  "v": 3
+ },
+ {
+  "id": "all-303",
+  "topic": "Weltraum",
+  "q": "Auf dem roten Planeten Mars: Welche Farbe hat dort der Sonnenuntergang?",
+  "a": "Blau. Feiner Staub in der Marsluft lässt blaues Licht rund um die Sonne leuchten, genau umgekehrt wie bei uns.",
+  "hook": "Auf dem Mars sind Sonnenuntergänge blau.",
+  "body": "Der Rover Curiosity fotografierte im April 2015 einen Sonnenuntergang im Gale-Krater. Um die Sonne herum leuchtet der Himmel bläulich. Die NASA erklärt es mit dem feinen Staub der Marsatmosphäre: Er streut blaues Licht stärker in die Richtung, aus der die Sonne kommt. Tagsüber wirkt der Marshimmel dagegen eher rötlich-beige, also fast spiegelverkehrt zur Erde.",
+  "ice": "Auf dem roten Planeten ist der Sonnenuntergang blau.",
+  "src": [
+   "NASA Science: Sunset at Mars' Gale Crater (Curiosity)",
+   "https://science.nasa.gov/resource/sunset-at-mars-gale-crater-curiosity"
+  ],
+  "art": {
+   "t": "duo",
+   "a": {
+    "icon": "globe",
+    "label": "Erde: rot"
+   },
+   "op": "vs",
+   "b": {
+    "icon": "star",
+    "label": "Mars: blau"
+   },
+   "cap": "Farbe des Sonnenuntergangs"
+  },
+  "v": 3
+ },
+ {
+  "id": "all-304",
+  "topic": "Weltraum",
+  "q": "Wie viele Planeten passen in die Lücke zwischen Erde und Mond?",
+  "a": "Alle anderen sieben, nebeneinander aufgereiht. Beim mittleren Abstand bleiben sogar noch rund 4.400 km frei.",
+  "hook": "Alle anderen Planeten des Sonnensystems passen nebeneinander in die Lücke zwischen Erde und Mond.",
+  "body": "Der Mond ist im Mittel 384.400 km von der Erde entfernt. Legt man Merkur, Venus, Mars, Jupiter, Saturn, Uranus und Neptun nebeneinander, kommen sie laut Universe Today mit NASA-Werten auf 380.008 km Durchmesser. Es bleiben 4.392 km übrig. Das gilt für den mittleren Abstand: Wenn der Mond der Erde am nächsten ist, wird es zu eng.",
+  "ice": "Zwischen Erde und Mond ist so viel Platz, dass alle anderen Planeten hineinpassen.",
+  "src": [
+   "Universe Today: You Could Fit All the Planets Between the Earth and the Moon",
+   "https://www.universetoday.com/113566/you-could-fit-all-the-planets-between-the-earth-and-the-moon"
+  ],
+  "art": {
+   "t": "bars",
+   "rows": [
+    {
+     "label": "Erde–Mond",
+     "v": 384400,
+     "text": "384.400 km",
+     "hl": true
+    },
+    {
+     "label": "7 Planeten",
+     "v": 380008,
+     "text": "380.008 km"
+    }
+   ],
+   "cap": "Mittlerer Abstand vs. Planeten-Durchmesser"
+  },
+  "v": 3
+ },
+ {
+  "id": "all-305",
+  "topic": "Weltraum",
+  "q": "Was haben die Apollo-Astronauten auf dem Mond zurückgelassen, außer Flaggen und Fußspuren?",
+  "a": "96 Beutel mit menschlichen Ausscheidungen. Um Gewicht für den Rückflug zu sparen, blieb alles Unnötige dort.",
+  "hook": "Auf dem Mond liegen 96 Beutel mit Ausscheidungen der Apollo-Astronauten.",
+  "body": "Für den Rückstart von der Mondoberfläche zählte jedes Kilo. Deshalb ließen die Apollo-Crews zwischen 1969 und 1972 alles zurück, was sie nicht mehr brauchten, darunter Kameras, Stiefel und Müll. Laut Royal Museums Greenwich liegen dort insgesamt 96 Beutel mit menschlichen Ausscheidungen. Forscher interessieren sich inzwischen dafür, ob Mikroben darin die Jahrzehnte überstanden haben.",
+  "ice": "Neben Flaggen und Fußspuren haben wir auf dem Mond auch 96 Beutel Klo-Inhalt hinterlassen.",
+  "src": [
+   "Royal Museums Greenwich: The strange things humans have left on the Moon",
+   "https://www.rmg.co.uk/stories/space-astronomy/strange-things-humans-have-left-on-moon"
+  ],
+  "art": {
+   "t": "bignum",
+   "big": "96",
+   "unit": "Beutel",
+   "cap": "Apollo 11–17 · Mondoberfläche",
+   "sub": "menschliche Ausscheidungen"
+  },
+  "v": 3
+ },
+ {
+  "id": "natur-303",
+  "topic": "Natur",
+  "q": "Wie bleiben manche australischen Schildkröten tagelang unter Wasser, ohne aufzutauchen?",
+  "a": "Sie atmen durch den Hintern: Über ihre Kloake ziehen sie Sauerstoff aus dem Wasser.",
+  "hook": "Manche australischen Flussschildkröten atmen unter Wasser durch den Hintern.",
+  "body": "Einige Flussschildkröten in Queensland, etwa die Weißkehl-Schnappschildkröte und die Fitzroy-River-Schildkröte, nutzen die sogenannte Kloakenatmung. Die Kloake ist die gemeinsame Körperöffnung für Ausscheidung und Fortpflanzung. Gut durchblutetes Gewebe darin nimmt Sauerstoff aus dem Wasser auf. Laut James Cook University bleiben die Tiere so unter guten Bedingungen tagelang abgetaucht. Forscher nennen es ganz offiziell „bum breathing“.",
+  "ice": "Es gibt Schildkröten, die durch den Hintern atmen. Wirklich.",
+  "src": [
+   "James Cook University: Bum breathing icon’s future in doubt",
+   "https://jcu.edu.au/news/releases/2014/november/news-and-media11111111111111111111118"
+  ],
+  "art": {
+   "t": "icon",
+   "icon": "globe",
+   "label": "Kloakenatmung",
+   "sub": "„bum breathing“ · Queensland"
+  },
+  "v": 3
+ },
+ {
+  "id": "natur-304",
+  "topic": "Natur",
+  "q": "Ein Wald in Utah mit über 47.000 Bäumen ist in Wahrheit etwas ganz anderes. Was?",
+  "a": "Ein einziges Lebewesen. Alle Stämme sind Klone mit einem gemeinsamen Wurzelsystem, zusammen rund 6.000 Tonnen schwer.",
+  "hook": "Ein ganzer Wald in Utah ist ein einziges Lebewesen: eine Espe mit über 47.000 Stämmen.",
+  "body": "„Pando“ (lateinisch: „ich breite mich aus“) ist eine Zitterpappel im Fishlake National Forest. Sie vermehrt sich über Wurzelausläufer, deshalb haben alle über 47.000 Stämme dieselbe DNA und hängen unter der Erde zusammen. Der Klon bedeckt laut Utah State University rund 43 Hektar und gilt mit etwa 6.000 Tonnen als schwerstes bekanntes Lebewesen der Erde.",
+  "ice": "Das schwerste Lebewesen der Welt sieht aus wie ein Wald.",
+  "src": [
+   "Utah State University: Scientists study world's largest organism and why it's in peril",
+   "https://www.usu.edu/today/story/usu-scientists-study-worlds-largest-organism-and-why-its-in-peril"
+  ],
+  "art": {
+   "t": "bignum",
+   "big": "47.000",
+   "unit": "Stämme",
+   "cap": "Pando · Utah",
+   "sub": "ein einziger Organismus"
+  },
+  "v": 3
+ },
+ {
+  "id": "pol-303",
+  "topic": "Politik",
+  "q": "Welchen ungewöhnlichen Posten bezahlte die Stadt Christchurch in Neuseeland bis 2021?",
+  "a": "Einen offiziellen Zauberer. Ian Brackenbury Channell bekam 23 Jahre lang 16.000 Dollar im Jahr.",
+  "hook": "Die Stadt Christchurch hatte 23 Jahre lang einen bezahlten offiziellen Zauberer.",
+  "body": "Ian Brackenbury Channell trat seit den 1970ern mit Umhang und Spitzhut auf dem Domplatz von Christchurch auf. Die Stadt nahm ihn 1998 unter Vertrag, als Touristenattraktion und Botschafter, für 16.000 Neuseeland-Dollar im Jahr. 2021 beendete der Stadtrat den Vertrag nach 23 Jahren. Der Zauberer kündigte an, ohne Bezahlung weiterzumachen.",
+  "ice": "Eine Stadt in Neuseeland hatte über 20 Jahre einen Zauberer auf der Gehaltsliste.",
+  "src": [
+   "The Irish Times: Official wizard of New Zealand loses contract after 23-year spell",
+   "https://www.irishtimes.com/news/world/asia-pacific/magic-while-it-lasted-official-wizard-of-new-zealand-loses-contract-after-23-year-spell-1.4701330"
+  ],
+  "art": {
+   "t": "bignum",
+   "big": "23",
+   "unit": "Jahre",
+   "cap": "Christchurch · Neuseeland",
+   "sub": "offizieller Zauberer, 16.000 $ im Jahr"
+  },
+  "v": 3
+ },
+ {
+  "id": "pol-304",
+  "topic": "Politik",
+  "q": "Wer ist Generalmajor in der norwegischen Königsgarde und lebt in einem Zoo?",
+  "a": "Ein Pinguin. Sir Nils Olav wurde 2008 vom norwegischen König zum Ritter geschlagen und 2023 befördert.",
+  "hook": "Ein Pinguin im Zoo von Edinburgh ist Ritter und Generalmajor der norwegischen Königsgarde.",
+  "body": "Die norwegische Königsgarde adoptierte 1972 bei einem Besuch in Edinburgh einen Königspinguin als Maskottchen. Seitdem trägt jeweils ein Pinguin den Namen Nils Olav und wird bei Besuchen der Garde befördert. 2008 erhielt er mit Zustimmung von König Harald V. die Ritterwürde. 2023 wurde er laut Guinness-Buch zum Generalmajor ernannt, der ranghöchste Pinguin der Welt.",
+  "ice": "Norwegen hat einen Pinguin zum Ritter geschlagen und zum General gemacht.",
+  "src": [
+   "Guinness World Records: World's highest-ranking penguin Sir Nils Olav promoted to Major General",
+   "https://www.guinnessworldrecords.com/news/2023/10/worlds-highest-ranking-penguin-sir-nils-olav-promoted-to-major-general-759192"
+  ],
+  "art": {
+   "t": "icon",
+   "icon": "crown",
+   "label": "Sir Nils Olav III.",
+   "sub": "Generalmajor · Königspinguin"
+  },
+  "v": 3
+ },
+ {
+  "id": "pol-305",
+  "topic": "Politik",
+  "q": "Welches Amt lehnte Albert Einstein 1952 ab?",
+  "a": "Das des Staatspräsidenten von Israel. Er schrieb, ihm fehle die Erfahrung im Umgang mit Menschen.",
+  "hook": "Albert Einstein wurde 1952 das Amt des israelischen Staatspräsidenten angeboten. Er lehnte ab.",
+  "body": "Nach dem Tod von Israels erstem Präsidenten Chaim Weizmann im November 1952 ließ Premierminister David Ben-Gurion Einstein das Amt anbieten. Der 73-Jährige lebte in Princeton und war kein israelischer Staatsbürger. Er lehnte in einem Brief ab: Er sei zutiefst bewegt, aber ihm fehle die natürliche Begabung und Erfahrung, mit Menschen umzugehen und Ämter auszuüben.",
+  "ice": "Einstein hätte Präsident von Israel werden können. Er sagte Nein.",
+  "src": [
+   "History.com: Why Albert Einstein Turned Down the Presidency of Israel",
+   "https://www.history.com/articles/albert-einstein-presidency-israel"
+  ],
+  "art": {
+   "t": "duo",
+   "a": {
+    "icon": "book",
+    "label": "Physiker"
+   },
+   "op": "≠",
+   "b": {
+    "icon": "flag",
+    "label": "Präsident"
+   },
+   "cap": "Einstein · 1952"
+  },
+  "v": 3
+ },
+ {
+  "id": "pol-306",
+  "topic": "Politik",
+  "q": "Bolivien hat seit über 100 Jahren keine Meeresküste. Was hat es trotzdem?",
+  "a": "Eine Marine mit rund 5.000 Soldaten. Sie fährt auf dem Titicacasee und auf Flüssen.",
+  "hook": "Bolivien hat keinen Zugang zum Meer, aber eine Marine mit rund 5.000 Soldaten.",
+  "body": "Im Salpeterkrieg (1879–1883) verlor Bolivien seine Küstenprovinz an Chile, ein Vertrag von 1904 besiegelte das. Die Marine gibt es trotzdem: Sie hat rund 5.000 Angehörige und patrouilliert auf dem Titicacasee und rund 8.000 km schiffbaren Flüssen. Jedes Jahr am 23. März erinnert Bolivien am „Tag des Meeres“ an die verlorene Küste.",
+  "ice": "Bolivien hat kein Meer, aber eine Marine.",
+  "src": [
+   "Wikipedia: Bolivian Navy (mit Einzelnachweisen)",
+   "https://en.wikipedia.org/wiki/Bolivian_Navy"
+  ],
+  "art": {
+   "t": "bignum",
+   "big": "5.000",
+   "unit": "Matrosen",
+   "cap": "Bolivianische Marine",
+   "sub": "ohne Meer seit 1883"
+  },
+  "v": 3
+ },
+ {
+  "id": "hist-306",
+  "topic": "Geschichte",
+  "q": "Ein Mann floh vor dem US-Bürgerkrieg, nachdem eine Schlacht über sein Grundstück tobte. Wie endete das?",
+  "a": "Der Krieg endete in seinem Wohnzimmer: 1865 unterschrieb General Lee dort die Kapitulation.",
+  "hook": "Der amerikanische Bürgerkrieg begann im Vorgarten von Wilmer McLean und endete in seinem Wohnzimmer.",
+  "body": "1861 tobte die erste große Schlacht des Bürgerkriegs bei Manassas, McLeans Farm diente als Hauptquartier, eine Kanonenkugel schlug in seine Küche ein. Er zog mit der Familie weit weg nach Appomattox. Am 9. April 1865 wählten die Generäle Lee und Grant ausgerechnet sein neues Wohnzimmer für die Kapitulation. Überliefert ist sein Satz, der Krieg habe in seinem Vorgarten begonnen und in seinem Salon geendet.",
+  "ice": "Ein Mann zog vor dem Krieg weg, und der Krieg kam zum Unterschreiben zu ihm ins Wohnzimmer.",
+  "src": [
+   "National Archives (Prologue): The peculiar story of Wilmer McLean",
+   "https://prologue.blogs.archives.gov/2010/11/10/the-peculiar-story-of-wilmer-mclean"
+  ],
+  "art": {
+   "t": "timeline",
+   "items": [
+    {
+     "y": 1861,
+     "label": "Schlacht im Vorgarten"
+    },
+    {
+     "y": 1863,
+     "label": "Umzug"
+    },
+    {
+     "y": 1865,
+     "label": "Kapitulation im Salon"
+    }
+   ],
+   "cap": "Wilmer McLean"
+  },
+  "v": 3
+ },
+ {
+  "id": "hist-307",
+  "topic": "Geschichte",
+  "q": "Wer organisierte den ersten belegten Streik der Geschichte?",
+  "a": "Die Grabbauer der Pharaonen. Unter Ramses III. legten sie die Arbeit nieder, weil ihr Lohn ausblieb.",
+  "hook": "Der erste belegte Streik der Geschichte war von den Arbeitern, die die Pharaonengräber bauten.",
+  "body": "Die Handwerker aus Deir el-Medina bauten die Gräber im Tal der Könige und wurden in Getreide bezahlt. Unter Ramses III., vor über 3.100 Jahren, kamen die Rationen immer wieder zu spät, zeitweise 18 Tage. Die Arbeiter legten das Werkzeug nieder, zogen zu den Tempeln und riefen „Wir haben Hunger!“. Die World History Encyclopedia nennt es die frühesten belegten Streiks der Geschichte.",
+  "ice": "Der erste Streik der Geschichte war ein Lohnstreik, im alten Ägypten.",
+  "src": [
+   "World History Encyclopedia: The First Labor Strike in History",
+   "https://www.worldhistory.org/article/1089/the-first-labor-strike-in-history/"
+  ],
+  "art": {
+   "t": "icon",
+   "icon": "hand",
+   "label": "„Wir haben Hunger!“",
+   "sub": "Deir el-Medina · Ramses III."
+  },
+  "v": 3
+ },
+ {
+  "id": "hist-308",
+  "topic": "Geschichte",
+  "q": "Hunde waren an Lord Byrons College in Cambridge verboten. Was hielt er sich stattdessen?",
+  "a": "Einen zahmen Bären. Auf die Frage, was er mit ihm vorhabe, sagte Byron: Er solle sich als Fellow am College bewerben.",
+  "hook": "Weil Hunde verboten waren, hielt Lord Byron als Student in Cambridge einen Bären.",
+  "body": "Byron studierte ab 1805 am Trinity College. 1807 schrieb er in einem Brief, er habe einen neuen Freund, „den feinsten der Welt, einen zahmen Bären“. Gefragt, was er mit ihm vorhabe, habe er geantwortet, der Bär solle sich um eine Fellowship bewerben. Dass er den Bären wegen des Hundeverbots anschaffte, ist die gängige Überlieferung, nicht in seinen Worten belegt.",
+  "ice": "Byron durfte keinen Hund an die Uni bringen, also brachte er einen Bären.",
+  "src": [
+   "University of Cambridge: Lord Byron and the bears beneath Cambridge",
+   "https://www.cam.ac.uk/research/news/lord-byron-and-the-bears-beneath-cambridge"
+  ],
+  "art": {
+   "t": "duo",
+   "a": {
+    "icon": "dog",
+    "label": "Hund: verboten"
+   },
+   "op": "→",
+   "b": {
+    "icon": "star",
+    "label": "Bär: erlaubt"
+   },
+   "cap": "Trinity College · 1807"
+  },
+  "v": 3
+ },
+ {
+  "id": "hist-309",
+  "topic": "Geschichte",
+  "q": "Ein japanischer Soldat ergab sich im Zweiten Weltkrieg erst sehr spät. Wann?",
+  "a": "1974, 29 Jahre nach Kriegsende. Er gab erst auf, als sein alter Vorgesetzter anreiste und ihm den Befehl dazu gab.",
+  "hook": "Hiroo Onoda kämpfte auf den Philippinen noch bis 1974 weiter, 29 Jahre nach Kriegsende.",
+  "body": "Leutnant Hiroo Onoda wurde 1944 auf die Insel Lubang geschickt, mit dem Befehl, sich nie zu ergeben. Flugblätter über das Kriegsende hielt er für feindliche Propaganda. Erst im März 1974 flog sein früherer Kommandeur Yoshimi Taniguchi auf die Insel und entband ihn persönlich vom Dienst. Onoda übergab sein Schwert, sein Gewehr war noch funktionsfähig.",
+  "ice": "Ein Soldat kämpfte den Zweiten Weltkrieg weiter, bis 1974.",
+  "src": [
+   "USNI News: Japanese Soldier Who Surrendered 29 Years After World War II Dies at 91",
+   "https://news.usni.org/2014/01/17/japanese-soldier-surrendered-29-years-world-war-ii-dies-91"
+  ],
+  "art": {
+   "t": "timeline",
+   "items": [
+    {
+     "y": 1944,
+     "label": "Nach Lubang"
+    },
+    {
+     "y": 1945,
+     "label": "Kriegsende"
+    },
+    {
+     "y": 1974,
+     "label": "Onoda ergibt sich"
+    }
+   ],
+   "cap": "Hiroo Onoda"
+  },
+  "v": 3
+ },
+ {
+  "id": "tech-307",
+  "topic": "Technik",
+  "q": "Welche Firma stellt mehr Reifen her als jeder andere Hersteller der Welt?",
+  "a": "Lego. 2010 waren es 381 Millionen Reifen, für Spielzeugautos.",
+  "hook": "Der größte Reifenhersteller der Welt ist Lego.",
+  "body": "Laut Guinness-Buch der Rekorde produzierte Lego 2010 rund 381 Millionen kleine Gummireifen für seine Bausätze, mehr Reifen pro Jahr als jeder Hersteller für echte Autos. Gemessen an der Stückzahl ist der dänische Spielzeughersteller damit der größte Reifenproduzent der Welt. Gemessen an Gummi und Umsatz natürlich nicht.",
+  "ice": "Der größte Reifenhersteller der Welt baut keine Autoreifen, sondern Lego.",
+  "src": [
+   "Guinness World Records: Largest annual volume toy tyre manufacturer",
+   "https://guinnessworldrecords.com/world-records/100909-largest-tyre-manufacture-per-annum"
+  ],
+  "art": {
+   "t": "bignum",
+   "big": "381 Mio.",
+   "unit": "Reifen",
+   "cap": "Lego · 2010",
+   "sub": "mehr als jeder Reifenhersteller"
+  },
+  "v": 3
+ },
+ {
+  "id": "tech-308",
+  "topic": "Technik",
+  "q": "Was ist älter: Nintendo oder der Eiffelturm?",
+  "a": "Beide stammen aus 1889. Nintendo startete im selben Jahr, in dem der Eiffelturm eröffnete, als Spielkartenfirma.",
+  "hook": "Nintendo wurde 1889 gegründet, als Hersteller von Spielkarten.",
+  "body": "Fusajiro Yamauchi gründete Nintendo am 23. September 1889 in Kyoto. Die Firma stellte handbemalte Hanafuda-Karten her, ein japanisches Kartenspiel. Erst Jahrzehnte später versuchte sie sich mit Taxis, Love-Hotels und Instant-Reis, bevor in den 1970ern die Videospiele kamen. Im selben Jahr, im März 1889, war in Paris der Eiffelturm eröffnet worden.",
+  "ice": "Nintendo ist so alt wie der Eiffelturm und hat mit Spielkarten angefangen.",
+  "src": [
+   "Nintendo: Company History",
+   "https://www.nintendo.co.jp/corporate/en/history/index.html"
+  ],
+  "art": {
+   "t": "timeline",
+   "items": [
+    {
+     "y": 1889,
+     "label": "Eiffelturm & Nintendo"
+    },
+    {
+     "y": 1985,
+     "label": "NES in den USA"
+    }
+   ],
+   "cap": "Nintendo"
+  },
+  "v": 3
+ },
+ {
+  "id": "ai-301",
+  "topic": "AI",
+  "q": "Der Chatbot von Air Canada erfand eine Rabattregel. Was passierte, als ein Kunde sich darauf berief?",
+  "a": "Die Airline musste zahlen. Ihr Argument, der Chatbot sei selbst verantwortlich, wies das Gericht zurück.",
+  "hook": "Air Canada musste 2024 eine Rabattregel einhalten, die ihr eigener Chatbot erfunden hatte.",
+  "body": "Jake Moffatt fragte 2022 nach dem Tod seiner Großmutter den Chatbot der Airline nach Trauerfall-Tarifen. Der Bot sagte, er könne den Rabatt nachträglich beantragen, was laut den echten Regeln nicht stimmte. Air Canada argumentierte, der Chatbot sei für seine eigenen Aussagen verantwortlich. Ein Schiedsgericht in British Columbia nannte das 2024 „bemerkenswert“ und verurteilte die Airline zur Zahlung.",
+  "ice": "Eine Airline versuchte vor Gericht, die Schuld auf ihren Chatbot zu schieben, und verlor.",
+  "src": [
+   "American Bar Association: BC Tribunal Confirms Companies Remain Liable for Information Provided by AI Chatbot",
+   "https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/"
+  ],
+  "art": {
+   "t": "duo",
+   "a": {
+    "icon": "robot",
+    "label": "Chatbot erfindet Regel"
+   },
+   "op": "→",
+   "b": {
+    "icon": "coin",
+    "label": "Airline zahlt"
+   },
+   "cap": "Moffatt v. Air Canada · 2024"
+  },
+  "v": 3
+ },
+ {
+  "id": "geld-303",
+  "topic": "Geld",
+  "q": "Wofür wurde der Vorläufer von Monopoly ursprünglich erfunden?",
+  "a": "Als Warnung vor Monopolen. Lizzie Magie wollte zeigen, wie Grundbesitzer alle anderen in den Ruin treiben.",
+  "hook": "Monopoly basiert auf einem Spiel, das vor Monopolen warnen sollte.",
+  "body": "Die Amerikanerin Lizzie Magie ließ sich 1904 „The Landlord’s Game“ patentieren. Sie war Anhängerin des Ökonomen Henry George und wollte zeigen, wie Mieteinnahmen Grundbesitzer reich und Mieter arm machen. Es gab sogar Regeln, bei denen alle profitieren. Spätere Varianten machten daraus Monopoly, das 1935 bei Parker Brothers erschien. Magie bekam für ihr Patent 500 Dollar.",
+  "ice": "Monopoly war ursprünglich als Kritik am Kapitalismus gedacht.",
+  "src": [
+   "Smithsonian Magazine: How Monopoly Was Born",
+   "https://www.smithsonianmag.com/smart-news/how-monopoly-was-born-180953630/"
+  ],
+  "art": {
+   "t": "timeline",
+   "items": [
+    {
+     "y": 1904,
+     "label": "Landlord’s Game"
+    },
+    {
+     "y": 1935,
+     "label": "Monopoly"
+    }
+   ],
+   "cap": "Lizzie Magie"
+  },
+  "v": 3
+ },
+ {
+  "id": "geld-304",
+  "topic": "Geld",
+  "q": "Was versteckte der britische Geheimdienst im Zweiten Weltkrieg in Monopoly-Spielen für Gefangene?",
+  "a": "Fluchtkarten aus Seide, einen Kompass, eine Feile und echtes Geld, versteckt zwischen den Spielscheinen.",
+  "hook": "Im Zweiten Weltkrieg schmuggelte der britische Geheimdienst echtes Geld und Fluchtkarten in Monopoly-Spielen zu Gefangenen.",
+  "body": "Der Geheimdienst MI9 ließ beim Spielehersteller John Waddington präparierte Monopoly-Sets bauen. Im Spielbrett steckten Landkarten auf Seide, die nicht raschelte und nicht zerfiel, dazu Kompass und Feile. Unter dem Spielgeld lag echtes Geld in Landeswährung. Die Pakete kamen über erfundene Hilfsorganisationen in deutsche Gefangenenlager. Laut UC Santa Barbara waren es Tausende Sets.",
+  "ice": "„Gehe nicht ins Gefängnis“ wurde im Krieg zu „Komm raus aus dem Gefängnis“.",
+  "src": [
+   "UC Santa Barbara, Geography: Monopoly, Maps, and the Great Escape",
+   "https://legacy.geog.ucsb.edu/monopoly-maps-and-the-great-escape/"
+  ],
+  "art": {
+   "t": "icon",
+   "icon": "coin",
+   "label": "Echtes Geld im Spielgeld",
+   "sub": "MI9 · Waddingtons"
+  },
+  "v": 3
+ },
+ {
+  "id": "inv-304",
+  "topic": "Invest",
+  "q": "Google wollte sich 1999 verkaufen. Für wie viel – und warum wurde nichts daraus?",
+  "a": "Für 750.000 Dollar an Excite. Excite lehnte ab.",
+  "hook": "Google wollte sich 1999 für 750.000 Dollar an Excite verkaufen. Excite lehnte ab.",
+  "body": "Larry Page und Sergey Brin wollten zurück an die Uni und boten ihre Suchmaschine 1999 der damals großen Firma Excite an. Investor Vinod Khosla handelte den Preis laut Fortune von 1 Million auf 750.000 Dollar herunter. Excite-Chef George Bell lehnte trotzdem ab. Excite ging 2001 pleite, Google ist heute Billionen wert.",
+  "ice": "Excite hätte Google für weniger als eine Million kaufen können.",
+  "src": [
+   "Fortune: Excite passed up buying Google for $750,000 in 1999",
+   "https://fortune.com/2010/09/29/excite-passed-up-buying-google-for-750000-in-1999/"
+  ],
+  "art": {
+   "t": "bignum",
+   "big": "750.000",
+   "unit": "Dollar",
+   "cap": "Google · 1999",
+   "sub": "Excite sagte Nein"
+  },
+  "v": 3
+ },
+ {
+  "id": "inv-305",
+  "topic": "Invest",
+  "q": "Zwei Nobelpreisträger leiteten einen Hedgefonds. Was geschah ein Jahr nach ihrem Nobelpreis?",
+  "a": "Der Fonds brach zusammen. 14 Banken mussten 1998 3,6 Mrd. Dollar zuschießen, um eine Finanzkrise zu verhindern.",
+  "hook": "Ein Hedgefonds mit zwei Wirtschafts-Nobelpreisträgern brach ein Jahr nach ihrem Nobelpreis zusammen.",
+  "body": "Myron Scholes und Robert Merton erhielten 1997 den Wirtschafts-Nobelpreis für ihre Methode, Optionen zu bewerten. Beide waren Partner bei Long-Term Capital Management. 1998 geriet der Fonds durch die Russlandkrise mit enormen Krediten ins Straucheln. Die New Yorker Fed brachte 14 Banken zusammen, die rund 3,6 Mrd. Dollar einbrachten, damit der Zusammenbruch nicht die Märkte mitriss.",
+  "ice": "Die Nobelpreisträger für Risiko-Rechnung haben sich ein Jahr später verrechnet.",
+  "src": [
+   "Wikipedia: Long-Term Capital Management (mit Einzelnachweisen)",
+   "https://en.wikipedia.org/wiki/Long-Term_Capital_Management"
+  ],
+  "art": {
+   "t": "timeline",
+   "items": [
+    {
+     "y": 1994,
+     "label": "LTCM startet"
+    },
+    {
+     "y": 1997,
+     "label": "Nobelpreis"
+    },
+    {
+     "y": 1998,
+     "label": "Rettung"
+    }
+   ],
+   "cap": "Long-Term Capital Management"
+  },
+  "v": 3
+ },
+ {
+  "id": "bball-303",
+  "topic": "Basketball",
+  "q": "Tim Duncan wollte eigentlich Olympia-Schwimmer werden. Was kam dazwischen?",
+  "a": "Ein Hurrikan. Hugo zerstörte 1989 das einzige 50-m-Becken auf seiner Insel, und im Meer hatte er Angst vor Haien.",
+  "hook": "Ohne Hurrikan Hugo wäre Tim Duncan vielleicht Schwimmer statt fünffacher NBA-Champion geworden.",
+  "body": "Duncan wuchs auf St. Croix in den Amerikanischen Jungferninseln auf und gehörte zu den besten Schwimmern seiner Altersklasse. 1989 zerstörte Hurrikan Hugo das einzige olympische Becken der Insel. Im offenen Meer trainieren wollte er wegen der Haie nicht. Also wechselte er mit 14 zum Basketball. Er gewann fünf NBA-Titel mit den San Antonio Spurs.",
+  "ice": "Einer der besten Basketballer aller Zeiten hatte eigentlich nur Angst vor Haien.",
+  "src": [
+   "FOX Sports: How a hurricane helped get Tim Duncan to Wake Forest and into basketball history",
+   "https://www.foxsports.com/stories/nba/how-a-hurricane-helped-get-tim-duncan-to-wake-forest-and-into-basketball-history"
+  ],
+  "art": {
+   "t": "timeline",
+   "items": [
+    {
+     "y": 1989,
+     "label": "Hurrikan Hugo"
+    },
+    {
+     "y": 1997,
+     "label": "Draft-Pick Nr. 1"
+    },
+    {
+     "y": 2014,
+     "label": "5. NBA-Titel"
+    }
+   ],
+   "cap": "Tim Duncan"
+  },
+  "v": 3
+ },
+ {
+  "id": "bball-304",
+  "topic": "Basketball",
+  "q": "Wann spielten die Harlem Globetrotters zum ersten Mal in Harlem?",
+  "a": "Erst 1968, über 40 Jahre nach ihrer Gründung. Das Team stammt aus Chicago.",
+  "hook": "Die Harlem Globetrotters kommen aus Chicago und spielten erst 1968 zum ersten Mal in Harlem.",
+  "body": "Das Team entstand Mitte der 1920er auf der South Side von Chicago. Manager Abe Saperstein wählte „Harlem“ für den Namen, weil der New Yorker Stadtteil damals als Zentrum der afroamerikanischen Kultur galt, und „Globetrotters“, um weit gereist zu wirken. Laut History.com bestritt das Team erst 1968 tatsächlich ein Spiel in Harlem.",
+  "ice": "Die Harlem Globetrotters sind aus Chicago und brauchten über 40 Jahre bis nach Harlem.",
+  "src": [
+   "History.com: 10 Things You May Not Know About the Harlem Globetrotters",
+   "https://www.history.com/articles/10-things-you-may-not-know-about-the-harlem-globetrotters"
+  ],
+  "art": {
+   "t": "timeline",
+   "items": [
+    {
+     "y": 1926,
+     "label": "Gründung in Chicago"
+    },
+    {
+     "y": 1968,
+     "label": "Erstes Spiel in Harlem"
+    }
+   ],
+   "cap": "Harlem Globetrotters"
+  },
+  "v": 3
+ },
+ {
+  "id": "bball-305",
+  "topic": "Basketball",
+  "q": "Woher hat Kobe Bryant seinen Vornamen?",
+  "a": "Von einer Speisekarte. Seine Eltern sahen in einem Steakhaus „Kobe-Rind“ und fanden den Namen schön.",
+  "hook": "Kobe Bryant ist nach Kobe-Rindfleisch benannt, das seine Eltern auf einer Speisekarte sahen.",
+  "body": "Joe und Pam Bryant aßen vor Kobes Geburt 1978 in einem japanischen Steakhaus bei Philadelphia. Auf der Karte stand Kobe-Rind, benannt nach der japanischen Stadt Kobe. Der Name gefiel ihnen so gut, dass sie ihren Sohn so nannten. Er gewann fünf NBA-Titel mit den Lakers.",
+  "ice": "Kobe Bryant heißt eigentlich wie ein Steak.",
+  "src": [
+   "Wikipedia: Kobe Bryant (mit Einzelnachweisen)",
+   "https://en.wikipedia.org/wiki/Kobe_Bryant"
+  ],
+  "art": {
+   "t": "icon",
+   "icon": "sushi",
+   "label": "Kobe-Rind",
+   "sub": "von der Speisekarte zum Vornamen"
+  },
+  "v": 3
+ },
+ {
+  "id": "scifi-303",
+  "topic": "Sci-Fi",
+  "q": "Woher hatte der Physiker Leo Szilárd die Idee zur nuklearen Kettenreaktion?",
+  "a": "Unter anderem aus einem Roman: H. G. Wells beschrieb 1914 „Atombomben“, Szilárd las das Buch 1932.",
+  "hook": "Der Begriff „Atombombe“ stammt aus einem Roman von 1914, den der Erfinder der Kettenreaktion gelesen hatte.",
+  "body": "In „The World Set Free“ (1914) beschreibt H. G. Wells Bomben, die durch Atomenergie tagelang weiterexplodieren, und nennt sie „atomic bombs“. Der Physiker Leo Szilárd las das Buch 1932. Ein Jahr später kam ihm die Idee der nuklearen Kettenreaktion, die er 1934 patentieren ließ. Er schrieb selbst, das Buch habe ihn stark beeindruckt. 1939 stieß er mit Einstein das US-Atomprogramm an.",
+  "ice": "Die Atombombe hatte ihren Namen schon 30 Jahre vorher, aus einem Science-Fiction-Roman.",
+  "src": [
+   "Atomic Heritage Foundation: Early Atomic Science",
+   "https://ahf.nuclearmuseum.org/ahf/history/early-atomic-science/"
+  ],
+  "art": {
+   "t": "timeline",
+   "items": [
+    {
+     "y": 1914,
+     "label": "Wells: „atomic bombs“"
+    },
+    {
+     "y": 1933,
+     "label": "Szilárds Idee"
+    },
+    {
+     "y": 1945,
+     "label": "Erste Atombombe"
+    }
+   ],
+   "cap": "The World Set Free"
+  },
+  "v": 3
+ },
+ {
+  "id": "scifi-304",
+  "topic": "Sci-Fi",
+  "q": "Jules Verne schrieb 1863 einen Roman über Paris im Jahr 1960. Warum las ihn 130 Jahre lang niemand?",
+  "a": "Der Verleger fand ihn zu düster. Das Manuskript lag in einem Tresor, bis es ein Urenkel 1989 fand.",
+  "hook": "Jules Vernes Roman über das Paris von 1960 lag über 120 Jahre in einem Tresor.",
+  "body": "„Paris im 20. Jahrhundert“ beschreibt Autos mit Verbrennungsmotor, Hochhäuser, Rechenmaschinen und ein weltweites Telegrafennetz. Verleger Pierre-Jules Hetzel lehnte das Manuskript 1863 ab, es sei zu pessimistisch und unglaubwürdig. Verne legte es weg. 1989 entdeckte sein Urenkel es in einem verschlossenen Familientresor. Erst 1994 erschien der Roman.",
+  "ice": "Jules Verne sah 1863 Autos und Hochhäuser voraus, aber sein Verleger wollte es nicht drucken.",
+  "src": [
+   "Wikipedia: Paris in the Twentieth Century (mit Einzelnachweisen)",
+   "https://en.wikipedia.org/wiki/Paris_in_the_Twentieth_Century"
+  ],
+  "art": {
+   "t": "timeline",
+   "items": [
+    {
+     "y": 1863,
+     "label": "Geschrieben"
+    },
+    {
+     "y": 1989,
+     "label": "Im Tresor gefunden"
+    },
+    {
+     "y": 1994,
+     "label": "Erschienen"
+    }
+   ],
+   "cap": "Paris im 20. Jahrhundert"
+  },
+  "v": 3
  }
  /* NACHTLAUF-MARKER: neue Fakten direkt oberhalb dieser Zeile anhängen (mit Komma nach dem vorigen Eintrag) */
 ];
