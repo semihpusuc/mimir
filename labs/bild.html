@@ -28,16 +28,25 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:12p
 .inner.dragging{transition:none}
 /* Foto mit langsamem Zoom (Ken Burns) */
 .photo{position:absolute;inset:0;pointer-events:none;background:radial-gradient(80% 60% at 50% 35%,color-mix(in oklab,var(--c) 70%,#000),#000)}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s;transform-origin:var(--o,50% 40%)}
-.photo img.ok{opacity:1}
-.slide.on .photo img{animation:kb 14s ease-out forwards}
+.photo img.main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s;transform-origin:50% 40%}
+.photo img.main.ok{opacity:1}
+.slide.on .photo:not(.wide) img.main{animation:kb 14s ease-out forwards}
 @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.16)}}
 .photo .fallback{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:min(32vh,200px);color:color-mix(in oklab,var(--c) 60%,#fff);opacity:.5}
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.86) 100%);pointer-events:none}
+.photo .blur{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(28px) brightness(.55) saturate(1.2);opacity:0;transition:opacity .6s}
+.photo .blur.ok{opacity:1}
+/* Querformat: ganzes Foto in der Mitte zeigen, unscharfe Kopie dahinter füllt den Rest */
+.photo.wide img.main{inset:auto 0 auto 0;top:47%;height:auto;max-height:52%;object-fit:contain;transform:translateY(-50%);transform-origin:50% 50%}
+.slide.on .photo.wide img.main{animation:kbw 14s ease-out forwards}
+@keyframes kbw{from{transform:translateY(-50%) scale(1)}to{transform:translateY(-50%) scale(1.06)}}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.35) 24%,transparent 36%,transparent 58%,rgba(0,0,0,.45) 72%,rgba(0,0,0,.88) 100%);pointer-events:none}
+/* Frage oben: bleibt an ihrem Platz, auch nach der Auflösung */
+.qbox{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 50px);padding:0 18px;display:flex;flex-direction:column;gap:8px}
+/* Antwort und Rätsel unten */
 .text{position:absolute;left:0;right:76px;bottom:calc(env(safe-area-inset-bottom) + 26px);padding:0 18px;display:flex;flex-direction:column;gap:10px}
 .tag{align-self:flex-start;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);color:var(--muted)}
-.tease{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(23px,6.8vw,30px);line-height:1.1;letter-spacing:-.015em;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.7);transition:all .35s}
-.slide.done .tease{font-family:var(--body);font-weight:500;font-size:15px;letter-spacing:0;color:var(--muted)}
+.tease{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(23px,6.8vw,30px);line-height:1.1;letter-spacing:-.015em;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.7);transition:opacity .4s}
+.slide.done .tease{opacity:.8}
 .punch{display:none;margin:0;font-family:var(--display);font-weight:800;font-size:clamp(38px,12vw,56px);line-height:1;letter-spacing:-.025em;text-wrap:balance;text-shadow:0 4px 28px rgba(0,0,0,.6)}
 .sub{display:none;margin:0;font-size:16px;line-height:1.4;color:#eef0f7;text-shadow:0 1px 10px rgba(0,0,0,.8)}
 .slide.done .punch{display:block;animation:slam .5s cubic-bezier(.2,.9,.3,1.4) both}
@@ -45,10 +54,12 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:12p
 @keyframes slam{from{transform:scale(1.35);opacity:0}}
 @keyframes up{from{transform:translateY(8px);opacity:0}}
 /* Countdown-Ring bis zur automatischen Auflösung */
-.ring{position:absolute;right:22px;bottom:calc(env(safe-area-inset-bottom) + 210px);width:40px;height:40px}
+.ring{position:absolute;left:18px;bottom:calc(env(safe-area-inset-bottom) + 30px);width:44px;height:44px;display:flex;align-items:center;gap:10px}
+.ring svg{width:44px;height:44px;flex:none}
+.ring span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;text-shadow:0 1px 6px #000}
 .ring circle{fill:none;stroke-width:3}
 .ring .bg{stroke:rgba(255,255,255,.2)}
-.ring .fg{stroke:#fff;stroke-dasharray:113;stroke-dashoffset:113;transform:rotate(-90deg);transform-origin:center}
+.ring .fg{stroke:#fff;stroke-dasharray:113;stroke-dashoffset:113;transform:rotate(-90deg);transform-origin:20px 20px}
 .slide.on:not(.done):not(.quiz) .ring .fg{animation:ring var(--wait) linear forwards}
 @keyframes ring{to{stroke-dashoffset:0}}
 .slide.done .ring,.slide.quiz .ring{display:none}
@@ -102,7 +113,8 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:12p
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 {
-const WAIT=2200;   /* ms bis zur automatischen Auflösung */
+/* Zeit bis zur automatischen Auflösung: genug, um die Frage in Ruhe zu lesen (ca. 1,6 s + 75 ms pro Zeichen, 3–6,5 s) */
+const waitFor=c=>Math.max(3000,Math.min(6500,1600+75*c.tease.length));
 /* Fakten aus der App, Texte auf eine Zeile gekürzt. w = Wikipedia-Artikel, dessen Titelbild gezeigt wird */
 const CARDS=[
  {id:'natur-304',topic:'Natur',c:'#3f6f3a',w:'Pando (tree)',tease:'Wie viele Lebewesen siehst du hier?',punch:'Eins.',sub:'47.000 Stämme, eine einzige Pappel mit gemeinsamer Wurzel.',body:'„Pando“ ist eine Zitterpappel im Fishlake National Forest in Utah. Alle über 47.000 Stämme haben dieselbe DNA und hängen unter der Erde zusammen. Mit rund 6.000 Tonnen gilt sie als schwerstes bekanntes Lebewesen.',src:['Utah State University','https://www.usu.edu/today/story/usu-scientists-study-worlds-largest-organism-and-why-its-in-peril']},
@@ -147,8 +159,11 @@ function loadPhoto(s,c){
   wikiImage(c.w).then(info=>{
     const ph=s.querySelector('.photo');
     if(!info){ log[c.id].img=false; return; }
-    const im=new Image(); im.alt=''; im.decoding='async'; im.draggable=false;
-    im.onload=()=>{ im.classList.add('ok'); ph.querySelector('.fallback').remove(); log[c.id].img=true; };
+    const im=new Image(); im.alt=''; im.decoding='async'; im.draggable=false; im.className='main';
+    im.onload=()=>{
+      /* Breiter als etwa 4:5? Dann ganz zeigen statt abschneiden, mit unscharfer Kopie als Hintergrund */
+      if(im.naturalWidth/im.naturalHeight>0.8){ const bg=new Image(); bg.alt=''; bg.draggable=false; bg.className='blur'; bg.src=im.src; ph.insertBefore(bg,im); ph.classList.add('wide'); requestAnimationFrame(()=>bg.classList.add('ok')); }
+      im.classList.add('ok'); const fb=ph.querySelector('.fallback'); if(fb) fb.remove(); log[c.id].img=true; log[c.id].wide=ph.classList.contains('wide'); };
     im.onerror=()=>{ log[c.id].img=false; };
     im.src=info.src; ph.appendChild(im);
     s.querySelector('.credit').innerHTML=`Foto: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(info.file)}" target="_blank" rel="noopener">Wikimedia Commons</a> (Urheber und Lizenz dort)`;
@@ -163,15 +178,17 @@ function askHtml(c){
 }
 function slideEl(c){
   const s=document.createElement('section'); s.className='slide'+(c.k?' quiz':''); s.dataset.id=c.id;
-  s.style.setProperty('--c',c.c); s.style.setProperty('--wait',WAIT+'ms');
+  s.style.setProperty('--c',c.c); s.style.setProperty('--wait',waitFor(c)+'ms');
   log[c.id]={mode:c.k?c.k.t:'auto',ms:0};
   s.innerHTML=`<div class="inner">
     <div class="photo"><div class="fallback">?</div></div><div class="shade"></div>
     <div class="stamp like">GUT</div><div class="stamp nope">NÖ</div>
-    <svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle class="bg" cx="20" cy="20" r="18"/><circle class="fg" cx="20" cy="20" r="18"/></svg>
-    <div class="text">
+    <div class="qbox">
       <span class="tag">${esc(c.topic)}</span>
       <h2 class="tease">${esc(c.tease)}</h2>
+    </div>
+    <div class="ring" aria-hidden="true"><svg viewBox="0 0 40 40"><circle class="bg" cx="20" cy="20" r="18"/><circle class="fg" cx="20" cy="20" r="18"/></svg><span>Antwort kommt · tippen = sofort</span></div>
+    <div class="text">
       ${askHtml(c)}
       <span class="verdict"></span>
       <p class="punch">${esc(c.punch)}</p>
@@ -235,7 +252,7 @@ function next(s){ const n=s.nextElementSibling; if(n) feed.scrollTo({top:n.offse
 function startCard(){
   const s=document.createElement('section'); s.className='slide';
   s.innerHTML=`<div class="card"><h1>Weniger lesen, mehr schauen</h1>
-    <p>Testversion mit ${CARDS.length} Fakten: Foto über den ganzen Bildschirm, eine Zeile Text. Die Auflösung kommt nach 2 Sekunden von selbst, Tippen geht schneller. Nur jede vierte Karte ist ein Rätsel.</p>
+    <p>Testversion mit ${CARDS.length} Fakten: Foto über den ganzen Bildschirm, eine Zeile Text. Die Frage steht oben, die Antwort erscheint unten, sobald du sie in Ruhe lesen konntest. Tippen geht schneller. Nur jede vierte Karte ist ein Rätsel.</p>
     <p>Bewerten wie gewohnt: rechts gut, links nö. Am Ende bekommst du ein Ergebnis zum Kopieren.</p>
     <span class="hint">Nach oben wischen zum Start</span></div>`;
   return s;
@@ -252,7 +269,7 @@ function renderSum(){
   const rows=CARDS.map(c=>{ const l=log[c.id]; return {id:c.id,mode:l.mode,how:l.how||null,res:l.res||null,revealAfter:l.revealAfter??null,sec:Math.round(l.ms/100)/10,vote:l.vote||null,saved:!!l.saved,more:!!l.more,img:l.img??null,guess:l.guess??null}; });
   const gut=rows.filter(r=>r.vote==='gut').length, no=rows.filter(r=>r.vote==='nö').length, img=rows.filter(r=>r.img).length;
   document.getElementById('sum').textContent=`${gut} × gut, ${no} × nö, ${rows.filter(r=>r.how==='tippen').length} × früher aufgelöst. Fotos geladen: ${img} von ${rows.length}.`;
-  document.getElementById('out').value=JSON.stringify({labor:'bild-feed-1',karten:rows});
+  document.getElementById('out').value=JSON.stringify({labor:'bild-feed-2',karten:rows});
 }
 
 feed.appendChild(startCard());
@@ -269,7 +286,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
   all.slice(i,i+3).forEach(x=>{ const c=CARDS.find(k=>k.id===x.dataset.id); if(c) loadPhoto(x,c); });
   const id=cur.dataset.id; if(!id) return;
   const c=CARDS.find(k=>k.id===id), L=log[id]; if(!L.t0) L.t0=performance.now();
-  if(!c.k && !cur.classList.contains('done')){ const s=cur; s._timer=setTimeout(()=>reveal(s,c,'auto'),WAIT); }
+  if(!c.k && !cur.classList.contains('done')){ const s=cur; s._timer=setTimeout(()=>reveal(s,c,'auto'),waitFor(c)); }
 }),{root:feed,threshold:.6});
 [...feed.children].forEach(x=>io.observe(x));
 CARDS.slice(0,2).forEach((c,i)=>loadPhoto(feed.children[i+1],c));
