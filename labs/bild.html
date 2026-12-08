@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Mimir Labor: Bild-Feed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Labor-Prototyp „Bild-Feed“: Foto über den ganzen Bildschirm, eine Zeile Text,
+   Auflösung kommt nach 2 Sekunden von selbst (Tippen geht schneller), Rätsel nur auf jeder 4. Karte.
+   Fotos: Titelbild des Wikipedia-Artikels, nur freie Lizenzen (Wikimedia Commons). */
+:root{--text:#fff;--muted:rgba(255,255,255,.72);--like:#4ade80;--nope:#ff5c6c;--star:#ffd166;
+  --display:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;--body:'IBM Plex Sans',ui-sans-serif,system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:#000;color:var(--text);font-family:var(--body);overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:12px}
+.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 12px) 14px 24px;
+  background:linear-gradient(180deg,rgba(0,0,0,.55),transparent);pointer-events:none;font-family:var(--display);font-weight:800;font-size:19px}
+.top small{font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.feed{position:fixed;inset:0;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+.slide{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;touch-action:pan-y;background:var(--c)}
+.inner{position:absolute;inset:0;transition:transform .4s cubic-bezier(.2,.9,.25,1),opacity .3s}
+.inner.dragging{transition:none}
+/* Foto mit langsamem Zoom (Ken Burns) */
+.photo{position:absolute;inset:0;pointer-events:none;background:radial-gradient(80% 60% at 50% 35%,color-mix(in oklab,var(--c) 70%,#000),#000)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s;transform-origin:var(--o,50% 40%)}
+.photo img.ok{opacity:1}
+.slide.on .photo img{animation:kb 14s ease-out forwards}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.16)}}
+.photo .fallback{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:min(32vh,200px);color:color-mix(in oklab,var(--c) 60%,#fff);opacity:.5}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.86) 100%);pointer-events:none}
+.text{position:absolute;left:0;right:76px;bottom:calc(env(safe-area-inset-bottom) + 26px);padding:0 18px;display:flex;flex-direction:column;gap:10px}
+.tag{align-self:flex-start;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);color:var(--muted)}
+.tease{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(23px,6.8vw,30px);line-height:1.1;letter-spacing:-.015em;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.7);transition:all .35s}
+.slide.done .tease{font-family:var(--body);font-weight:500;font-size:15px;letter-spacing:0;color:var(--muted)}
+.punch{display:none;margin:0;font-family:var(--display);font-weight:800;font-size:clamp(38px,12vw,56px);line-height:1;letter-spacing:-.025em;text-wrap:balance;text-shadow:0 4px 28px rgba(0,0,0,.6)}
+.sub{display:none;margin:0;font-size:16px;line-height:1.4;color:#eef0f7;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.slide.done .punch{display:block;animation:slam .5s cubic-bezier(.2,.9,.3,1.4) both}
+.slide.done .sub{display:block;animation:up .45s .2s both}
+@keyframes slam{from{transform:scale(1.35);opacity:0}}
+@keyframes up{from{transform:translateY(8px);opacity:0}}
+/* Countdown-Ring bis zur automatischen Auflösung */
+.ring{position:absolute;right:22px;bottom:calc(env(safe-area-inset-bottom) + 210px);width:40px;height:40px}
+.ring circle{fill:none;stroke-width:3}
+.ring .bg{stroke:rgba(255,255,255,.2)}
+.ring .fg{stroke:#fff;stroke-dasharray:113;stroke-dashoffset:113;transform:rotate(-90deg);transform-origin:center}
+.slide.on:not(.done):not(.quiz) .ring .fg{animation:ring var(--wait) linear forwards}
+@keyframes ring{to{stroke-dashoffset:0}}
+.slide.done .ring,.slide.quiz .ring{display:none}
+/* Rätselkarten */
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{min-height:54px;padding:10px 12px;border-radius:16px;background:rgba(0,0,0,.45);border:1.5px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);font-weight:600;font-size:15.5px}
+.choice:active{transform:scale(.96)}
+.choice.right{background:color-mix(in oklab,var(--like) 35%,rgba(0,0,0,.4));border-color:var(--like)}
+.choice.wrong{background:color-mix(in oklab,var(--nope) 35%,rgba(0,0,0,.4));border-color:var(--nope)}
+.choice.dim{opacity:.45}
+.slide.done .choices,.slide.done .guess{display:none}
+.guess{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px}
+.guess output{font-family:var(--display);font-weight:800;font-size:30px;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.guess output small{font-family:var(--body);font-size:14px;font-weight:500;color:var(--muted);margin-left:6px}
+.guess input{grid-column:1/-1;width:100%;height:44px;accent-color:#fff;touch-action:none}
+.go{padding:12px 20px;border-radius:999px;background:#fff;color:#000;font-weight:600}
+.verdict{display:none;align-self:flex-start;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:8px;background:rgba(0,0,0,.5)}
+.slide.done .verdict{display:inline-block}
+.slide.done .verdict:empty{display:none}
+.verdict.ok{color:var(--like)}.verdict.no{color:var(--nope)}.verdict.mid{color:var(--star)}
+/* Aktionsleiste */
+.rail{position:absolute;right:10px;bottom:calc(env(safe-area-inset-bottom) + 26px);display:flex;flex-direction:column;gap:14px;align-items:center;z-index:3}
+.act{display:flex;flex-direction:column;align-items:center;gap:3px;font-family:var(--mono);font-size:10px;color:var(--muted);text-shadow:0 1px 6px #000}
+.act i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.4);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15)}
+.act svg{width:23px;height:23px}
+.act.star[aria-pressed="true"] i{color:var(--star)}
+.slide:not(.done) .act.moreb{visibility:hidden}
+.stamp{position:absolute;top:calc(env(safe-area-inset-top) + 90px);z-index:4;font-family:var(--display);font-weight:800;font-size:30px;padding:2px 14px;border:3px solid;border-radius:12px;opacity:0;pointer-events:none;background:rgba(0,0,0,.3)}
+.stamp.like{left:22px;color:var(--like);transform:rotate(-12deg)}.stamp.nope{right:22px;color:var(--nope);transform:rotate(12deg)}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:70%;z-index:6;border-radius:22px 22px 0 0;background:rgba(14,15,20,.97);transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.9,.25,1);overflow-y:auto;overscroll-behavior:contain;
+  padding:18px 20px calc(env(safe-area-inset-bottom) + 22px);display:flex;flex-direction:column;gap:12px}
+.slide.open .sheet{transform:none}
+.sheet p{margin:0;font-size:15.5px;line-height:1.55;color:#c9cdda}
+.sheet .src{font-size:13px;color:#8c92a6}.sheet a{color:#8c92a6}
+.sheet .close{align-self:flex-start;min-height:44px;font-weight:600;color:#8c92a6}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 120px);transform:translate(-50%,16px);opacity:0;z-index:40;padding:10px 16px;border-radius:999px;background:rgba(20,22,30,.95);font-size:13.5px;transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.card{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:calc(env(safe-area-inset-top) + 70px) 24px calc(env(safe-area-inset-bottom) + 30px);background:radial-gradient(70% 50% at 50% 30%,#2a1f4d,#000)}
+.card h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(30px,8.5vw,40px);line-height:1.05}
+.card p{margin:0;font-size:16px;line-height:1.5;color:#c9cdda}
+.card .hint{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8c92a6}
+.card textarea{width:100%;height:90px;background:#111;color:#fff;border:1px solid #333;border-radius:12px;font-family:var(--mono);font-size:16px;padding:10px}
+.card .row{display:flex;gap:10px;flex-wrap:wrap}
+.ghost{padding:12px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.3);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><span>Mimir</span><small>Labor · Bild-Feed</small></header>
+<main class="feed" id="feed" aria-label="Bild-Feed"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const WAIT=2200;   /* ms bis zur automatischen Auflösung */
+/* Fakten aus der App, Texte auf eine Zeile gekürzt. w = Wikipedia-Artikel, dessen Titelbild gezeigt wird */
+const CARDS=[
+ {id:'natur-304',topic:'Natur',c:'#3f6f3a',w:'Pando (tree)',tease:'Wie viele Lebewesen siehst du hier?',punch:'Eins.',sub:'47.000 Stämme, eine einzige Pappel mit gemeinsamer Wurzel.',body:'„Pando“ ist eine Zitterpappel im Fishlake National Forest in Utah. Alle über 47.000 Stämme haben dieselbe DNA und hängen unter der Erde zusammen. Mit rund 6.000 Tonnen gilt sie als schwerstes bekanntes Lebewesen.',src:['Utah State University','https://www.usu.edu/today/story/usu-scientists-study-worlds-largest-organism-and-why-its-in-peril']},
+ {id:'hist-103',topic:'Geschichte',c:'#6b5a3a',w:'Emu',tease:'Armee gegen Emus, 1932. Wer hat gewonnen?',k:{t:'duell',opts:['Die Armee','Die Emus'],right:1},punch:'Die Emus.',sub:'Zwei Maschinengewehre, fünf Wochen, kaum Treffer.',body:'Emus zerstörten in Westaustralien Weizenfelder. Drei Soldaten mit zwei Maschinengewehren sollten rund 20.000 Vögel erledigen. Nur 986 wurden bestätigt getroffen, nach gut fünf Wochen war der Einsatz vorbei.',src:['Wikipedia: Emu War','https://en.wikipedia.org/wiki/Emu_War']},
+ {id:'pol-304',topic:'Politik',c:'#2c4a6b',w:'Nils Olav',tease:'Welchen militärischen Rang hat dieser Pinguin?',punch:'Generalmajor.',sub:'In der norwegischen Königsgarde. Ritter ist er auch.',body:'Die norwegische Königsgarde adoptierte 1972 in Edinburgh einen Königspinguin als Maskottchen. Seitdem trägt jeweils ein Pinguin den Namen Nils Olav und wird bei Besuchen befördert. 2008 wurde er zum Ritter geschlagen, 2023 zum Generalmajor ernannt.',src:['Guinness World Records','https://www.guinnessworldrecords.com/news/2023/10/worlds-highest-ranking-penguin-sir-nils-olav-promoted-to-major-general-759192']},
+ {id:'orte-304',topic:'Orte',c:'#4a5a6b',w:'Chimborazo',tease:'Welcher Gipfel ist dem Weltall am nächsten?',punch:'Dieser hier.',sub:'Der Chimborazo in Ecuador, nicht der Everest. Die Erde ist am Äquator dicker.',body:'Der Chimborazo ist über 2.500 m niedriger als der Everest, liegt aber fast auf dem Äquator. Weil die Erde dort dicker ist, liegt sein Gipfel laut NOAA über 2 km weiter vom Erdmittelpunkt entfernt.',src:['NOAA','https://oceanservice.noaa.gov/facts/highestpoint.html']},
+ {id:'hist-304',topic:'Geschichte',c:'#8a6a3a',w:'Great Pyramid of Giza',tease:'Wie lange war sie das höchste Bauwerk der Welt?',k:{t:'schaetzen',val:3800,min:0,max:6000,step:100,unit:'Jahre'},punch:'Rund 3.800 Jahre.',sub:'Erst 1311 wurde ein Kirchturm in England höher.',body:'Die Große Pyramide wurde um 2560 v. Chr. fertig und war etwa 146 m hoch. Erst 1311 überragte sie die Turmspitze der Kathedrale von Lincoln.',src:['History Revealed','https://www.historyrevealed.com/feature/what-overtook-the-great-pyramid-of-giza-as-the-tallest-manmade-structure/']},
+ {id:'tech-001',topic:'Technik',c:'#3a4a6b',w:'Trojan Room coffee pot',tease:'Was hat die erste Webcam der Welt gefilmt?',punch:'Diese Kaffeekanne.',sub:'Cambridge, 1991: Lohnt sich der Weg zur Kanne gerade?',body:'1991 richteten Forscher der Uni Cambridge eine Kamera auf die Kaffeemaschine im Flur, damit niemand umsonst zur leeren Kanne lief. 1993 kam das Bild ins Web.',src:['Wikipedia: Trojan Room coffee pot','https://en.wikipedia.org/wiki/Trojan_Room_coffee_pot']},
+ {id:'geld-103',topic:'Geld',c:'#4a6b4a',w:'Rai stones',tease:'Das hier ist Geld. Wo bezahlt man damit?',punch:'Auf der Insel Yap.',sub:'Ein Stein liegt im Meer und zählt trotzdem weiter.',body:'Auf Yap dienten riesige Steinscheiben als Geld. Weil alle die Besitzer kannten, mussten sie nie bewegt werden. Ein Stein, der beim Transport ins Meer fiel, wechselte sogar auf dem Meeresgrund noch den Besitzer.',src:['NPR','https://www.npr.org/sections/money/2011/02/15/131934618/The-island-of-stone-money']},
+ {id:'orte-306',topic:'Orte',c:'#3a5a6b',w:'Diomede Islands',tease:'4 km Abstand. Wie groß ist die Zeitverschiebung?',punch:'21 Stunden.',sub:'Dazwischen verläuft die Datumsgrenze.',body:'Groß-Diomedes gehört zu Russland, Klein-Diomedes zu den USA. Bei rund 3,8 km Abstand ist es auf der russischen Insel schon der nächste Tag.',src:['Wikipedia: Diomede Islands','https://en.wikipedia.org/wiki/Diomede_Islands']},
+ {id:'tech-303',topic:'Technik',c:'#4a4a6b',w:'Bubble wrap',tease:'Wofür wurde Luftpolsterfolie erfunden?',k:{t:'duell',opts:['Als Tapete','Als Verpackung'],right:0},punch:'Als Tapete.',sub:'1957, mit 3D-Struktur. Niemand wollte sie.',body:'1957 klebten zwei Ingenieure zwei Duschvorhänge so zusammen, dass Luftblasen eingeschlossen wurden. Als Tapete floppte das. Erst als IBM damit Computer verpackte, wurde ein Geschäft daraus.',src:['Smithsonian Magazine','https://www.smithsonianmag.com/innovation/accidental-invention-bubble-wrap-180971325/']},
+ {id:'pol-108',topic:'Politik',c:'#3a5a4a',w:'Þingvellir',tease:'Seit wann tagt hier ein Parlament?',punch:'Seit dem Jahr 930.',sub:'Islands Althing, gegründet unter freiem Himmel.',body:'Der Althing wurde um 930 auf den Thingfeldern (Þingvellir) gegründet und gilt als ältestes Parlament der Welt. 1800 wurde er abgeschafft und 1845 neu gegründet.',src:['Wikipedia: Althing','https://en.wikipedia.org/wiki/Althing']},
+ {id:'geld-102',topic:'Geld',c:'#6b5a2c',w:'Zimbabwean dollar',tease:'100 Billionen Dollar. Was bot die Bank 2015 dafür?',punch:'40 Cent.',sub:'Simbabwe, Hyperinflation. Sammler zahlen heute mehr.',body:'2009 gab Simbabwes Zentralbank eine Note über 100 Billionen Dollar aus, damals etwa 30 US-Dollar wert. Beim Rückkauf 2015 bot sie 40 US-Cent.',src:['Silicon Canals','https://siliconcanals.com/m-at-the-peak-of-zimbabwes-2008-meltdown-prices-doubled-roughly-every-day-the-central-bank-answered-by-printing-a-hundred-trillion-dollar-note-worth-only-about-us30-when-it-appeared/']},
+ {id:'natur-301',topic:'Natur',c:'#2c4a6b',w:'Great white shark',tease:'Was gab es zuerst: Haie oder Bäume?',k:{t:'duell',opts:['Bäume','Haie'],right:1},punch:'Haie.',sub:'Rund 60 Millionen Jahre vor dem ersten Baum.',body:'Die ältesten Hai-Funde sind rund 450 Millionen Jahre alt. Die ersten echten Bäume wuchsen vor etwa 385 bis 390 Millionen Jahren.',src:['Live Science','https://www.livescience.com/animals/sharks/are-sharks-really-older-than-trees']},
+ {id:'pol-301',topic:'Politik',c:'#3a6b5a',w:'Pheasant Island',tease:'Zu welchem Land gehört diese Insel?',punch:'Mal so, mal so.',sub:'Halbes Jahr Spanien, halbes Jahr Frankreich. Seit 1659.',body:'Die Fasaneninsel im Grenzfluss Bidasoa ist vom 1. Februar bis 31. Juli spanisch und vom 1. August bis 31. Januar französisch. So wurde es 1659 im Pyrenäenfrieden geregelt.',src:['Euronews','https://www.euronews.com/2024/07/30/spanish-or-french-pheasant-island-is-about-to-swap-nationalities-again']},
+ {id:'tech-307',topic:'Technik',c:'#6b2c2c',w:'Lego',tease:'Wer stellt die meisten Reifen der Welt her?',punch:'Lego.',sub:'381 Millionen Stück im Jahr 2010.',body:'Laut Guinness-Buch produzierte Lego 2010 rund 381 Millionen kleine Gummireifen, mehr als jeder Hersteller echter Autoreifen. Nach Stückzahl, nicht nach Gummi.',src:['Guinness World Records','https://guinnessworldrecords.com/world-records/100909-largest-tyre-manufacture-per-annum']},
+ {id:'hist-102',topic:'Geschichte',c:'#5a4a3a',w:'Woolly mammoth',tease:'Mammuts starben lange vor dem Bau der Pyramiden aus.',k:{t:'mythos',truth:false},punch:'Mythos.',sub:'Auf einer arktischen Insel lebten sie noch, als die Pyramide schon stand.',body:'Auf der Wrangel-Insel überlebte eine kleine Mammut-Gruppe bis vor rund 4.000 Jahren. Die Cheops-Pyramide stand da schon seit Jahrhunderten.',src:['Gizmodo','https://gizmodo.com/how-the-last-woolly-mammoths-met-their-demise-on-a-remo-1838848130']},
+ {id:'natur-303',topic:'Natur',c:'#4a6b3a',w:'Fitzroy River turtle',tease:'Wie atmet sie tagelang unter Wasser?',punch:'Durch den Hintern.',sub:'Forscher nennen es ganz offiziell „bum breathing“.',body:'Einige Flussschildkröten in Queensland ziehen über gut durchblutetes Gewebe in der Kloake Sauerstoff aus dem Wasser und bleiben so tagelang abgetaucht.',src:['James Cook University','https://www.jcu.edu.au/news/releases/2014/november/news-and-media11111111111111111111118']}
+];
+const ICON={
+  star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z"/></svg>',
+  more:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>'
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtNum=n=>Number(n).toLocaleString('de-DE');
+const log={};
+const feed=document.getElementById('feed');
+let toastT; function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),1600); }
+function buzz(p){ try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} }
+
+/* Titelbild eines Wikipedia-Artikels holen (nur frei lizenzierte Bilder, 1080 px breit) */
+const imgCache={};
+function wikiImage(title){
+  if(!imgCache[title]){
+    const u='https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&prop=pageimages&piprop=thumbnail|name&pithumbsize=1080&titles='+encodeURIComponent(title);
+    imgCache[title]=fetch(u).then(r=>r.json()).then(j=>{ const p=j.query&&j.query.pages&&j.query.pages[0]; return p&&p.thumbnail?{src:p.thumbnail.source,file:p.pageimage}:null; }).catch(()=>null);
+  }
+  return imgCache[title];
+}
+function loadPhoto(s,c){
+  if(s.dataset.loading) return; s.dataset.loading='1';
+  wikiImage(c.w).then(info=>{
+    const ph=s.querySelector('.photo');
+    if(!info){ log[c.id].img=false; return; }
+    const im=new Image(); im.alt=''; im.decoding='async'; im.draggable=false;
+    im.onload=()=>{ im.classList.add('ok'); ph.querySelector('.fallback').remove(); log[c.id].img=true; };
+    im.onerror=()=>{ log[c.id].img=false; };
+    im.src=info.src; ph.appendChild(im);
+    s.querySelector('.credit').innerHTML=`Foto: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(info.file)}" target="_blank" rel="noopener">Wikimedia Commons</a> (Urheber und Lizenz dort)`;
+  });
+}
+
+function askHtml(c){
+  if(!c.k) return '';
+  if(c.k.t==='duell') return `<div class="choices">${c.k.opts.map((o,i)=>`<button class="choice" data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
+  if(c.k.t==='mythos') return `<div class="choices"><button class="choice" data-i="0">Mythos</button><button class="choice" data-i="1">Fakt</button></div>`;
+  if(c.k.t==='schaetzen') return `<div class="guess"><output>–<small>${esc(c.k.unit)}</small></output><button class="go">Auflösen</button><input type="range" min="${c.k.min}" max="${c.k.max}" step="${c.k.step}" value="${Math.round((c.k.min+c.k.max)/2/c.k.step)*c.k.step}" aria-label="Deine Schätzung"></div>`;
+}
+function slideEl(c){
+  const s=document.createElement('section'); s.className='slide'+(c.k?' quiz':''); s.dataset.id=c.id;
+  s.style.setProperty('--c',c.c); s.style.setProperty('--wait',WAIT+'ms');
+  log[c.id]={mode:c.k?c.k.t:'auto',ms:0};
+  s.innerHTML=`<div class="inner">
+    <div class="photo"><div class="fallback">?</div></div><div class="shade"></div>
+    <div class="stamp like">GUT</div><div class="stamp nope">NÖ</div>
+    <svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle class="bg" cx="20" cy="20" r="18"/><circle class="fg" cx="20" cy="20" r="18"/></svg>
+    <div class="text">
+      <span class="tag">${esc(c.topic)}</span>
+      <h2 class="tease">${esc(c.tease)}</h2>
+      ${askHtml(c)}
+      <span class="verdict"></span>
+      <p class="punch">${esc(c.punch)}</p>
+      <p class="sub">${esc(c.sub)}</p>
+    </div>
+    <div class="rail">
+      <button class="act star" aria-pressed="false" aria-label="Merken"><i>${ICON.star}</i>Merken</button>
+      <button class="act moreb" aria-label="Mehr lesen"><i>${ICON.more}</i>Mehr</button>
+    </div></div>
+    <div class="sheet" role="dialog" aria-label="Mehr zu diesem Fakt">
+      <p>${esc(c.body)}</p>
+      <div class="src">Quelle: <a href="${esc(c.src[1])}" target="_blank" rel="noopener">${esc(c.src[0])}</a></div>
+      <div class="src credit"></div>
+      <button class="close">Schließen</button></div>`;
+  wire(s,c); return s;
+}
+
+function reveal(s,c,how,res){
+  if(s.classList.contains('done')) return;
+  clearTimeout(s._timer);
+  const L=log[c.id]; L.how=how; L.revealAfter=Math.round((performance.now()-L.t0)/100)/10;
+  if(res){ L.res=res.tag; const v=s.querySelector('.verdict'); v.textContent=res.label; v.classList.add(res.cls); }
+  s.classList.add('done'); buzz(res&&res.tag==='falsch'?[15,50,15]:30);
+}
+function wire(s,c){
+  const inner=s.querySelector('.inner'), like=s.querySelector('.stamp.like'), nope=s.querySelector('.stamp.nope');
+  s.querySelector('.act.star').onclick=e=>{ e.stopPropagation(); const b=e.currentTarget, on=b.getAttribute('aria-pressed')!=='true'; b.setAttribute('aria-pressed',on); log[c.id].saved=on; toast(on?'Gemerkt':'Nicht mehr gemerkt'); };
+  s.querySelector('.act.moreb').onclick=e=>{ e.stopPropagation(); s.classList.add('open'); log[c.id].more=true; };
+  s.querySelector('.close').onclick=e=>{ e.stopPropagation(); s.classList.remove('open'); };
+  s.querySelectorAll('.choice').forEach(b=>b.onclick=e=>{
+    e.stopPropagation(); const i=+b.dataset.i, correct=c.k.t==='duell'?c.k.right:(c.k.truth?1:0), ok=i===correct;
+    s.querySelectorAll('.choice').forEach((x,n)=>x.classList.add(n===correct?'right':n===i?'wrong':'dim'));
+    setTimeout(()=>reveal(s,c,'antwort',{tag:ok?'richtig':'falsch',cls:ok?'ok':'no',label:ok?'Richtig!':'Daneben'}),ok?300:650);
+  });
+  if(c.k&&c.k.t==='schaetzen'){
+    const r=s.querySelector('input'), out=s.querySelector('output');
+    r.addEventListener('input',()=>{ out.innerHTML=`${fmtNum(+r.value)}<small>${esc(c.k.unit)}</small>`; s.dataset.touched='1'; });
+    s.querySelector('.go').onclick=e=>{ e.stopPropagation(); if(!s.dataset.touched){ toast('Erst schätzen, dann auflösen'); return; }
+      const g=+r.value, err=Math.abs(g-c.k.val)/(c.k.max-c.k.min), tag=err<=.06?'richtig':err<=.18?'nah':'falsch';
+      log[c.id].guess=g;
+      reveal(s,c,'antwort',{tag,cls:{richtig:'ok',nah:'mid',falsch:'no'}[tag],label:{richtig:'Volltreffer! Du: ',nah:'Nah dran. Du: ',falsch:'Daneben. Du: '}[tag]+fmtNum(g)}); };
+  }
+  let x0=0,y0=0,dx=0,down=false,drag=false,t0=0;
+  inner.addEventListener('pointerdown',e=>{ if(e.target.closest('button,input,a,.sheet')) return; if(s.classList.contains('open')){ s.classList.remove('open'); return; } down=true; x0=e.clientX; y0=e.clientY; dx=0; drag=false; t0=performance.now(); });
+  inner.addEventListener('pointermove',e=>{ if(!down) return; const mx=e.clientX-x0, my=e.clientY-y0;
+    if(!drag && Math.abs(mx)>12 && Math.abs(mx)>Math.abs(my)*1.3){ if(!s.classList.contains('done')){ down=false; return; } drag=true; inner.classList.add('dragging'); try{inner.setPointerCapture(e.pointerId);}catch(_){} }
+    if(drag){ dx=mx; inner.style.transform=`translateX(${dx}px) rotate(${dx/30}deg)`; like.style.opacity=Math.max(0,dx/110); nope.style.opacity=Math.max(0,-dx/110); } });
+  inner.addEventListener('pointerup',e=>{ if(!down) return; down=false;
+    if(drag){ inner.classList.remove('dragging');
+      if(Math.abs(dx)>90){ const d=dx>0?1:-1; log[c.id].vote=d>0?'gut':'nö'; buzz(18);
+        inner.style.transform=`translateX(${d*120}vw) rotate(${d*20}deg)`; inner.style.opacity='0';
+        setTimeout(()=>{ next(s); setTimeout(()=>{ inner.style.transition='none'; inner.style.transform=''; inner.style.opacity=''; like.style.opacity=nope.style.opacity=0; void inner.offsetWidth; inner.style.transition=''; },450); },220);
+      } else { inner.style.transform=''; like.style.opacity=nope.style.opacity=0; }
+      drag=false; return; }
+    if(Math.hypot(e.clientX-x0,e.clientY-y0)<10 && performance.now()-t0<450){
+      if(!s.classList.contains('done')){ if(!c.k) reveal(s,c,'tippen'); } else { s.classList.add('open'); log[c.id].more=true; } } });
+  inner.addEventListener('pointercancel',()=>{ down=false; if(drag){ inner.classList.remove('dragging'); inner.style.transform=''; like.style.opacity=nope.style.opacity=0; drag=false; } });
+}
+function next(s){ const n=s.nextElementSibling; if(n) feed.scrollTo({top:n.offsetTop,behavior:'smooth'}); }
+
+function startCard(){
+  const s=document.createElement('section'); s.className='slide';
+  s.innerHTML=`<div class="card"><h1>Weniger lesen, mehr schauen</h1>
+    <p>Testversion mit ${CARDS.length} Fakten: Foto über den ganzen Bildschirm, eine Zeile Text. Die Auflösung kommt nach 2 Sekunden von selbst, Tippen geht schneller. Nur jede vierte Karte ist ein Rätsel.</p>
+    <p>Bewerten wie gewohnt: rechts gut, links nö. Am Ende bekommst du ein Ergebnis zum Kopieren.</p>
+    <span class="hint">Nach oben wischen zum Start</span></div>`;
+  return s;
+}
+function endCard(){
+  const s=document.createElement('section'); s.className='slide'; s.id='end';
+  s.innerHTML=`<div class="card"><h1>Durch!</h1><p id="sum"></p>
+    <p>Kopier das Ergebnis in den Chat und schreib dazu, wie es sich im Vergleich zur App anfühlt.</p>
+    <textarea id="out" readonly aria-label="Ergebnis"></textarea>
+    <div class="row"><button class="go" id="copy">Ergebnis kopieren</button><button class="ghost" id="again">Nochmal</button></div></div>`;
+  return s;
+}
+function renderSum(){
+  const rows=CARDS.map(c=>{ const l=log[c.id]; return {id:c.id,mode:l.mode,how:l.how||null,res:l.res||null,revealAfter:l.revealAfter??null,sec:Math.round(l.ms/100)/10,vote:l.vote||null,saved:!!l.saved,more:!!l.more,img:l.img??null,guess:l.guess??null}; });
+  const gut=rows.filter(r=>r.vote==='gut').length, no=rows.filter(r=>r.vote==='nö').length, img=rows.filter(r=>r.img).length;
+  document.getElementById('sum').textContent=`${gut} × gut, ${no} × nö, ${rows.filter(r=>r.how==='tippen').length} × früher aufgelöst. Fotos geladen: ${img} von ${rows.length}.`;
+  document.getElementById('out').value=JSON.stringify({labor:'bild-feed-1',karten:rows});
+}
+
+feed.appendChild(startCard());
+CARDS.forEach(c=>feed.appendChild(slideEl(c)));
+feed.appendChild(endCard());
+/* Aktive Karte: Fotos vorladen, Verweildauer messen, Countdown starten */
+let cur=null, since=0;
+function leave(){ if(cur&&cur.dataset.id){ log[cur.dataset.id].ms+=performance.now()-since; cur.classList.remove('on'); clearTimeout(cur._timer); } cur=null; }
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting||e.target===cur) return;
+  leave(); cur=e.target; since=performance.now(); cur.classList.add('on');
+  if(cur.id==='end'){ renderSum(); return; }
+  const all=[...feed.children], i=all.indexOf(cur);
+  all.slice(i,i+3).forEach(x=>{ const c=CARDS.find(k=>k.id===x.dataset.id); if(c) loadPhoto(x,c); });
+  const id=cur.dataset.id; if(!id) return;
+  const c=CARDS.find(k=>k.id===id), L=log[id]; if(!L.t0) L.t0=performance.now();
+  if(!c.k && !cur.classList.contains('done')){ const s=cur; s._timer=setTimeout(()=>reveal(s,c,'auto'),WAIT); }
+}),{root:feed,threshold:.6});
+[...feed.children].forEach(x=>io.observe(x));
+CARDS.slice(0,2).forEach((c,i)=>loadPhoto(feed.children[i+1],c));
+document.addEventListener('visibilitychange',()=>{ if(document.hidden&&cur&&cur.dataset.id){ log[cur.dataset.id].ms+=performance.now()-since; since=performance.now(); } });
+document.getElementById('copy').onclick=async()=>{ const t=document.getElementById('out'); try{ await navigator.clipboard.writeText(t.value); toast('Kopiert'); }catch(e){ t.select(); toast('Markiert, jetzt kopieren'); } };
+document.getElementById('again').onclick=()=>location.reload();
+}
+</script>
+</body>
+</html>
