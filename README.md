@@ -1,6 +1,12 @@
 # Mimir
 
 Überraschende Fakten statt Doomscrolling. Mimir funktioniert wie Reels, nur mit Fakten:
+Ab v5 ist Mimir ein Bild-Feed: Hat ein Fakt ein Feld `w` (Wikipedia-Artikel, z. B. `en:Pando (tree)`),
+zeigt die App dessen frei lizenziertes Titelbild über den ganzen Bildschirm (Querformat ganz, mit unscharfem
+Hintergrund). Oben steht die kurze Frage (`qs`), unten erscheint nach der Lesezeit von selbst die Pointe (`ps`, `ss`).
+Fotos werden im Service Worker zwischengespeichert. Ohne `w` zeigt die App die bisherige Grafik.
+Etwa jede 4. Karte ist ein Rätsel.
+
 Jede Karte beginnt mit einer Frage. Je nach Kartenformat (Feld `k` im Fakt) tippst du sie an,
 wählst eine Antwort (Entweder-oder, Mythos oder Fakt, Zeitstrahl) oder schätzt mit dem Schieberegler.
 Danach kommt die Auflösung mit Animation. Nach der Auflösung: rechts wischen = gefällt,
