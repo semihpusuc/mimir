@@ -72,6 +72,8 @@ Neue Fakten kommen in `index.html` in das Array `NEW_FACTS`, direkt **oberhalb**
 | `src` | `["Titel", "https://…"]`, die beste, seriöseste Quelle |
 | `art` | Grafik-Vorlage, siehe unten |
 | `v` | Paketnummer: 3 für das erste Nachtlauf-Paket, danach jeweils +1 pro neuem Branch |
+| `qs`, `ps`, `ss` | Kurztexte für den Bild-Feed, Pflicht. Siehe Abschnitt „Bild-Feed“ unten |
+| `w`, `wf` | Foto aus Wikipedia, optional. Siehe Abschnitt „Bild-Feed“ unten |
 
 **Grafik-Vorlagen** (`art.t`):
 - `bignum`: `big` (kurz!), `unit`, `cap`, `sub`. Für eine verblüffende Zahl.
@@ -123,6 +125,45 @@ Die überraschend frühere Sache nicht immer zuerst. Jahre exakt aus `body`/Quel
 "k": {"t":"zeitstrahl","items":[{"label":"Telefon","y":1876},{"label":"Faxgerät","y":1843}]}
 ```
 
+### Bild-Feed: Kurztexte (`qs`, `ps`, `ss`) und Foto (`w`, `wf`)
+
+Im Bild-Feed füllt ein Foto den ganzen Bildschirm. Oben steht eine kurze Frage, nach der Auflösung unten
+eine große Pointe und eine kurze Zeile. Vorbild ist `labs/bild.html`. **Jeder Fakt braucht `qs`, `ps` und `ss`**,
+auch jeder neue Fakt aus einem Nachtlauf. Alles muss durch `body` und Quelle gedeckt sein.
+
+| Feld | Inhalt |
+|---|---|
+| `qs` | Kurze Frage für oben, **max. 60 Zeichen**, in einem Blick lesbar. Verrät die Pointe nicht (`qs` darf `ps` nicht enthalten). Darf sich auf das Foto beziehen („diese Insel“, „dieser Pinguin“), aber **nur wenn `w` gesetzt ist** und das Foto genau das zeigt. Bei Mythos-Karten (`k.t = "mythos"`) ist `qs` die Aussage, **max. 70 Zeichen**, sinngleich mit `k.claim` |
+| `ps` | Pointe, **max. 28 Zeichen**, wird sehr groß gezeigt („Eins.“, „Die Emus.“, „21 Stunden.“). Bei Mythos-Karten meist „Mythos.“ oder „Fakt.“ |
+| `ss` | Eine kurze Zeile unter der Pointe, **max. 80 Zeichen**, die die Pointe verständlich macht |
+| `w` | Optional: Titel eines Wikipedia-Artikels mit Sprachpräfix, z. B. `"en:Pando (tree)"` oder `"de:Fasaneninsel"`. Die App lädt dessen Titelbild (nur frei lizenzierte Bilder). Fehlt `w`, zeigt die App die Grafik aus `art` |
+| `wf` | Optional, nur `"contain"`: wenn das Wichtige am Bildrand liegt und nicht abgeschnitten werden darf (Querformat wird ohnehin ganz gezeigt) |
+
+Regeln für `w`:
+- Das **Titelbild** (Lead-Bild) des Artikels muss ein **Foto genau des Gegenstands, Ortes oder Tieres aus der Pointe** sein.
+  Keine Karten, Diagramme, Logos, Flaggen, Wappen, Gemälde von Personen, Screenshots.
+- **Keine Fotos realer Personen als Motiv.** Bei Fakten über Menschen einen Artikel zu einem passenden Ort oder Gegenstand
+  wählen (Stadion, Gebäude, Objekt) oder `w` weglassen.
+- Titelbild prüfen: Artikel per Websuche finden, lesen und nach dem ersten Bild im Infobox-/Kopfbereich und seiner
+  Bildunterschrift fragen. Englische Artikel haben meist bessere Titelbilder, deutsche sind erlaubt.
+- Den **genauen Artikeltitel** verwenden, keine Weiterleitung (z. B. `en:ATM`, nicht `en:Automated teller machine`).
+- **Im Zweifel `w` weglassen.** Passgenauigkeit geht vor Quote.
+
+Beispiel (Mythos-Karte mit Foto):
+```json
+"qs": "Bern ist die offizielle Hauptstadt der Schweiz.",
+"ps": "Mythos.",
+"ss": "Bern heißt nur „Bundesstadt“. Die Verfassung von 1999 nennt es gar nicht.",
+"w": "en:Old City (Bern)"
+```
+Beispiel (normale Karte, Frage bezieht sich aufs Foto):
+```json
+"qs": "Wie viele Lebewesen siehst du hier?",
+"ps": "Eins.",
+"ss": "47.000 Stämme, eine einzige Pappel mit gemeinsamer Wurzel.",
+"w": "en:Pando (tree)"
+```
+
 **Zielverteilung** über alle Fakten: grob 35–50 % ohne `k`, der Rest verteilt auf die vier Formate, keines über 25 %.
 `node tools/check-facts.mjs` zeigt am Ende die aktuelle Verteilung. Im Zweifel kein `k` setzen: Qualität vor Vollständigkeit.
 
@@ -144,6 +185,7 @@ Die überraschend frühere Sache nicht immer zuerst. Jahre exakt aus `body`/Quel
 6. **Eintragen** wie in Abschnitt 2, Sprache Deutsch. Für jeden Fakt prüfen, ob ein Kartenformat `k` passt
    (Entweder-oder, Mythos oder Fakt, Schätzen, Zeitstrahl); wenn ja, `k` setzen und `q` passend formulieren.
    Zahlen und Jahre in `k` gegen `body` und Quelle prüfen.
+   Für jeden Fakt die Kurztexte `qs`, `ps`, `ss` schreiben und prüfen, ob es ein passendes Foto gibt (`w`, siehe Abschnitt „Bild-Feed“).
 7. **Testen:** `node tools/check-facts.mjs` muss **GRÜN** melden. Bei ROT korrigieren und erneut prüfen.
 8. **Commit und Push:** Commit `fakten: +<Anzahl> (Paket <v>, <Datum>)`, Branch pushen.
 9. **Pull Request** gegen `main` öffnen bzw. die Beschreibung ergänzen:

@@ -94,6 +94,18 @@ for (const f of FACTS) {
 
   // Kartenformat k (optional)
   if (f.k !== undefined) checkK(id, f);
+
+  // Kurztexte für den Bild-Feed: qs (Frage oben), ps (große Pointe), ss (Zeile darunter)
+  const qsMax = f.k?.t === "mythos" ? 70 : 60;
+  if (!isStr(f.qs, qsMax)) err(id, `qs (kurze Frage) fehlt oder ist länger als ${qsMax} Zeichen${f.qs ? ` (hat ${f.qs.length})` : ""}`);
+  if (!isStr(f.ps, 28)) err(id, `ps (Pointe) fehlt oder ist länger als 28 Zeichen${f.ps ? ` (hat ${f.ps.length})` : ""}`);
+  if (!isStr(f.ss, 80)) err(id, `ss (Zeile unter der Pointe) fehlt oder ist länger als 80 Zeichen${f.ss ? ` (hat ${f.ss.length})` : ""}`);
+  if (f.qs && f.ps && norm(f.ps) && norm(f.qs).includes(norm(f.ps))) err(id, "qs verrät schon die Pointe ps");
+
+  // Foto (optional): w = Wikipedia-Artikel mit Sprachpräfix, wf = "contain"
+  if (f.w !== undefined && (typeof f.w !== "string" || !/^(en|de):.+/.test(f.w))) err(id, "w muss ein Wikipedia-Titel mit Sprachpräfix sein, z. B. \"en:Pando (tree)\"");
+  if (f.wf !== undefined && f.wf !== "contain") err(id, "wf darf nur \"contain\" sein");
+  if (f.wf !== undefined && f.w === undefined) err(id, "wf ohne w ergibt keinen Sinn");
   if (f.hook && f.hook.length > 140) err(id, "hook länger als 140 Zeichen");
   if (f.body && (f.body.length < 120 || f.body.length > 700)) err(id, `body sollte 120–700 Zeichen haben (hat ${f.body.length})`);
 
@@ -116,6 +128,8 @@ for (const f of FACTS) { byTopic[f.topic] = (byTopic[f.topic] || 0) + 1; byPack[
 console.log(`${FACTS.length} Fakten · nach Paket: ${JSON.stringify(byPack)} · nach Thema: ${JSON.stringify(byTopic)}`);
 const byK = { frage: 0 };
 for (const f of FACTS) { const t = f.k?.t || "frage"; byK[t] = (byK[t] || 0) + 1; }
+const withW = FACTS.filter((f) => f.w).length;
+console.log(`Fakten mit Foto (w): ${withW} von ${FACTS.length} (${Math.round((withW / FACTS.length) * 100)} %)`);
 console.log("Karten je Format: " + Object.entries(byK).map(([t, c]) => `${t} ${c} (${Math.round((c / FACTS.length) * 100)} %)`).join(" · "));
 
 if (errors.length) {
