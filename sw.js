@@ -6,7 +6,8 @@
   Wichtig: Bei jeder neuen Version die Nummer in CACHE erhöhen (v1 -> v2 ...).
   Dann lädt der Browser die neuen Dateien und räumt die alten weg.
 */
-const CACHE = "mimir-v4-0";
+const CACHE = "mimir-v5-0";
+const IMG_CACHE = "mimir-img-v1"; // Fotos von Wikipedia, bleiben bei App-Updates erhalten
 const FILES = [
   "./",
   "./index.html",
@@ -29,7 +30,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k !== CACHE && k !== IMG_CACHE).map((k) => caches.delete(k)))
     )
   );
   self.clients.claim();
@@ -39,6 +40,22 @@ self.addEventListener("activate", (event) => {
 //    ohne Internet die gespeicherte Kopie nehmen
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  // Fotos und Foto-Adressen von Wikipedia: erst im Zwischenspeicher schauen, sonst laden und merken (offline nutzbar)
+  const host = new URL(event.request.url).hostname;
+  if (host === "upload.wikimedia.org" || host.endsWith(".wikipedia.org")) {
+    event.respondWith(
+      caches.open(IMG_CACHE).then((cache) =>
+        cache.match(event.request).then((hit) =>
+          hit ||
+          fetch(event.request).then((response) => {
+            if (response.ok || response.type === "opaque") cache.put(event.request, response.clone());
+            return response;
+          })
+        )
+      )
+    );
+    return;
+  }
   event.respondWith(
     fetch(event.request)
       .then((response) => {
